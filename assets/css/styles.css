@@ -1,5 +1,5 @@
 /* ==========================================================
-   Apex Managed IT — site styles (light theme)
+   Allvra Business Solutions — site styles (light theme)
    Change brand colors in :root below.
    ========================================================== */
 :root {
@@ -283,3 +283,6 @@ p { margin: 0 0 1em; }
   .container { padding: 0 16px; }
   .card { padding: 26px; }
 }
+
+/* Keep the longer brand name on one line on small phones */
+@media (max-width: 420px) { .logo { font-size: 1.05rem; gap: 8px; white-space: nowrap; } .logo-mark { width: 32px; height: 32px; } }

@@ -1,4 +1,4 @@
-# Apex Managed IT — MSP Website
+# Allvra Business Solutions — MSP Website
 
 A static, dependency-free website for a Managed Service Provider (MSP).
 Open `index.html` in a browser to preview.
@@ -10,7 +10,7 @@ Open `index.html` in a browser to preview.
 - `contact.html` — Assessment request form + contact details
 
 ## Customize
-- **Brand name / logo**: search & replace `Apex Managed IT` and the `A` logo mark.
+- **Brand name / logo**: search & replace `Allvra Business Solutions` and the `A` logo mark.
 - **Colors**: edit the variables at the top of `assets/css/styles.css` (`--brand`, `--accent`, `--navy-*`).
 - **Phone / email / address**: replace the placeholder `(555)` numbers and `example.com` emails.
 - **Contact form**: set `action="https://formspree.io/f/XXXX" method="POST"` on `#contact-form` (or any form backend).
