@@ -90,6 +90,7 @@ p { margin: 0 0 1em; }
   border-bottom: 1px solid var(--line); }
 .hero-shade { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(64px, 11vw, 160px); background: linear-gradient(180deg, #3b3f44, #25282c); overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .hero-vword { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: "Orbitron", "Inter", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(2.4rem, 6.4vw, 6rem); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.28); }
+.hero-flow { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .hero-inner { position: relative; z-index: 2; padding-right: clamp(80px, 13vw, 190px); }
 .hero-title { font-family: "Orbitron", "Inter", sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(2rem, 5.2vw, 4.4rem); line-height: 1.04; letter-spacing: .02em; color: #1f2328; margin: 0 0 28px; }
 .hero-title span { display: block; }
