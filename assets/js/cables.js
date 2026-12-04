@@ -53,10 +53,10 @@
       canvas.style.width = W + 'px';
       canvas.style.height = H + 'px';
 
-      const mobile = W < 480;
+      const mobile = W < 560;
       globe = mobile
         ? { x: W * 0.5, y: H * 0.3, r: Math.min(W * 0.3, H * 0.22) }
-        : { x: W * 0.66, y: H * 0.37, r: Math.min(W, H) * 0.3 };
+        : { x: W * 0.68, y: H * 0.36, r: Math.min(W, H) * 0.27 };
       const bx = mobile ? W * 0.5 : W * 0.2;
       const by = H + 40;
       const toBundle = Math.atan2(by - globe.y, bx - globe.x);
@@ -164,17 +164,17 @@
 
       // rotating dot grid with pseudo-continents
       const tilt = 0.38, ct = Math.cos(tilt), st = Math.sin(tilt);
-      for (let lat = -78; lat <= 78; lat += 6) {
+      for (let lat = -80; lat <= 80; lat += 8) {
         const la = lat * D, cl = Math.cos(la), sl = Math.sin(la);
-        const stepLon = Math.max(5, 5 / Math.max(cl, 0.2));
+        const stepLon = Math.max(6, 6 / Math.max(cl, 0.2));
         for (let lon = 0; lon < 360; lon += stepLon) {
           const lo = lon * D;
           const lr = lo + rot;
           const x0 = cl * Math.sin(lr), y0 = sl, z0 = cl * Math.cos(lr);
           const yy = y0 * ct - z0 * st, zz = y0 * st + z0 * ct;
           if (zz < 0) continue;
-          const land = Math.sin(lo * 2 + 1.3) * Math.cos(la * 2.4) + Math.sin(lo * 3.7 + la * 4) * 0.55 + Math.cos(lo * 1.3 - la) * 0.35 > 0.5;
-          ctx.globalAlpha = (land ? 0.4 : 0.08) + zz * (land ? 0.6 : 0.22);
+          const land = Math.sin(lo * 3 + 1.3) * Math.cos(la * 2.2) + Math.sin(lo * 5 + la * 3) * 0.6 > 0.45;
+          ctx.globalAlpha = (land ? 0.35 : 0.1) + zz * (land ? 0.6 : 0.25);
           ctx.fillStyle = land ? '#67e8f9' : '#60a5fa';
           const s = land ? 1.7 : 1.1;
           ctx.fillRect(x + x0 * r - s / 2, y - yy * r - s / 2, s, s);
@@ -331,13 +331,11 @@
       update();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      // Cables running off-canvas pass behind the globe; globe cables plug into it.
-      cables.forEach((c) => { if (!c.toGlobe) drawCable(c); });
       drawGlobe();
       ctx.globalCompositeOperation = 'lighter';
       drawArcs(dt);
       ctx.globalCompositeOperation = 'source-over';
-      cables.forEach((c) => { if (c.toGlobe) drawCable(c); });
+      cables.forEach(drawCable);
       ctx.globalCompositeOperation = 'lighter';
       drawNodes();
       drawPulses(dt);
