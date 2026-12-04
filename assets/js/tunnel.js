@@ -26,10 +26,10 @@
     return c;
   }
   const PALETTE = [
-    { rgb: '34,170,90', sprite: null, w: 0.5 },    // green
-    { rgb: '22,128,61', sprite: null, w: 0.3 },    // dark green
-    { rgb: '255,138,31', sprite: null, w: 0.15 },  // orange
-    { rgb: '230,245,235', sprite: null, w: 0.05 }, // near-white
+    { rgb: '40,120,80', sprite: null, w: 0.5 },    // green
+    { rgb: '26,90,60', sprite: null, w: 0.3 },    // dark green
+    { rgb: '190,115,55', sprite: null, w: 0.15 },  // orange
+    { rgb: '190,205,195', sprite: null, w: 0.05 }, // near-white
   ];
   PALETTE.forEach((p) => (p.sprite = makeGlow(p.rgb)));
   function pickColor() {
@@ -136,7 +136,7 @@
     for (const side of [-1, 1]) {
       const cx = side < 0 ? W * 0.04 : W * 0.96;
       const g = ctx.createRadialGradient(cx, H / 2, 0, cx, H / 2, Math.max(W, H) * 0.38);
-      g.addColorStop(0, 'rgba(34,160,90,0.2)');
+      g.addColorStop(0, 'rgba(34,110,70,0.1)');
       g.addColorStop(0.45, 'rgba(22,128,61,0.06)');
       g.addColorStop(1, 'rgba(22,128,61,0)');
       ctx.fillStyle = g;
@@ -169,7 +169,7 @@
       r = r * (1 + blur * 2.2) + 0.6;
       if (r > 70) r = 70;
       const tw = 0.75 + 0.25 * Math.sin(t * 0.002 + p.twinkle);
-      const a = Math.min(1, f * tw * p.gain * (1 - blur * 0.55) * (p.z < 1.2 ? 0.45 : 1));
+      const a = 0.6 * Math.min(1, f * tw * p.gain * (1 - blur * 0.55) * (p.z < 1.2 ? 0.45 : 1));
       if (p.streak) {
         const [ex, ey] = proj(p.x, p.y, p.z + p.streak);
         ctx.strokeStyle = `rgba(${p.color.rgb},${a * 0.55})`;
@@ -206,7 +206,7 @@
     // Vignette keeps the edges and foreground content readable.
     const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.25, W / 2, H / 2, Math.max(W, H) * 0.75);
     v.addColorStop(0, 'rgba(2,6,4,0)');
-    v.addColorStop(1, 'rgba(2,6,4,0.55)');
+    v.addColorStop(1, 'rgba(2,6,4,0.65)');
     ctx.fillStyle = v;
     ctx.fillRect(0, 0, W, H);
   }

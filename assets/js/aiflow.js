@@ -38,7 +38,7 @@ const icon = (name, sw = 1.8) =>
 
 // Seconds for each phase of a run.
 const T = { in: 1.0, proc: 1.05, ai: 2.4, transit: 0.85, out: 1.0, hold: 2.1, gap: 0.9 };
-const COL = { blue: '220,242,228', orange: '255,150,50', green: '47,191,113' };
+const COL = { blue: '190,210,198', orange: '201,120,58', green: '63,148,103' };
 const KIND_LABEL = { input: 'Trigger', recall: 'Data step', ai: 'AI Processor', action: 'Automation step', output: 'Output' };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -314,14 +314,14 @@ function init(root) {
       const a = head - tail * (1 - j / N), b = head - tail * (1 - (j + 1) / N);
       if (b <= 0) continue;
       const pa = e.at(Math.max(0, a)), pb = e.at(b), f = (j + 1) / N;
-      ctx.strokeStyle = `rgba(${e.col},${(f * f * 0.95 * alpha).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${e.col},${(f * f * 0.75 * alpha).toFixed(3)})`;
       ctx.lineWidth = 0.8 + f * 2.6;
       ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
     }
     const h = e.at(head);
-    ctx.globalAlpha = alpha;
+    ctx.globalAlpha = alpha * 0.6;
     ctx.drawImage(SPR[e.col], h[0] - 22, h[1] - 22, 44, 44);
-    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.fillStyle = 'rgba(235,240,236,0.75)';
     ctx.beginPath(); ctx.arc(h[0], h[1], 2.3, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 1;
   }
@@ -343,7 +343,7 @@ function init(root) {
         const ai = L.wf.steps[k].kind === 'ai';
         const col = nd.st === 'done' ? COL.green : ai ? COL.orange : COL.blue;
         const r = S * (nd.st === 'active' ? (ai ? 2.3 : 1.7) : 1.3);
-        ctx.globalAlpha = (nd.st === 'active' ? (ai ? 0.55 : 0.32) : 0.1) * dim;
+        ctx.globalAlpha = (nd.st === 'active' ? (ai ? 0.3 : 0.16) : 0.06) * dim;
         ctx.drawImage(SPR[col], nd.x - r, nd.y - r, r * 2, r * 2);
       });
     });
@@ -355,7 +355,7 @@ function init(root) {
       const s = states[i], dim = dimOf(e.lane), isSel = e.lane === sel;
       ctx.globalAlpha = dim;
       if (s.trav) {
-        ctx.strokeStyle = e.col === COL.orange ? 'rgba(255,170,95,0.6)' : e.col === COL.green ? 'rgba(47,191,113,0.6)' : 'rgba(47,191,113,0.5)';
+        ctx.strokeStyle = e.col === COL.orange ? 'rgba(201,130,75,0.45)' : e.col === COL.green ? 'rgba(63,148,103,0.5)' : 'rgba(63,148,103,0.4)';
         ctx.lineWidth = 1.9;
       } else {
         ctx.strokeStyle = isSel && !vertical ? 'rgba(225,238,230,0.36)' : 'rgba(215,230,220,0.22)';
