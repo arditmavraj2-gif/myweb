@@ -475,13 +475,17 @@ function init(root) {
   const camera = new THREE.PerspectiveCamera(34, 1, 1, 4000);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
+  controls.enableZoom = false;
+  // On touch screens the rack is view-only so swipes scroll the page.
+  if (window.matchMedia('(pointer: coarse)').matches) { controls.enabled = false; renderer.domElement.style.touchAction = 'pan-y'; }
+  controls.enablePan = false;
   controls.minDistance = 40;
   controls.maxDistance = 600;
   controls.maxPolarAngle = Math.PI * 0.53;
   controls.target.set(0, 58, -28);
 
   // Lights
-  scene.add(new THREE.HemisphereLight('#9cc4ff', '#0a0f1c', 0.45));
+  scene.add(new THREE.HemisphereLight('#d6e3da', '#0a110c', 0.45));
   const key = new THREE.DirectionalLight('#ffffff', 2.1);
   key.position.set(130, 230, 170);
   key.castShadow = true;
@@ -491,10 +495,10 @@ function init(root) {
   key.shadow.normalBias = 0.25;
   key.target.position.set(0, 50, -30);
   scene.add(key, key.target);
-  const rim = new THREE.DirectionalLight('#38bdf8', 1.4);
+  const rim = new THREE.DirectionalLight('#c9d4cd', 0.7);
   rim.position.set(-180, 140, -160);
   scene.add(rim);
-  const fill = new THREE.DirectionalLight('#dbe8ff', 0.55);
+  const fill = new THREE.DirectionalLight('#e8eee9', 0.55);
   fill.position.set(-90, 70, 220);
   scene.add(fill);
 
@@ -509,7 +513,7 @@ function init(root) {
     const alpha = new THREE.CanvasTexture(c);
     const floor = new THREE.Mesh(
       new THREE.CircleGeometry(190, 72),
-      new THREE.MeshStandardMaterial({ color: '#0a1322', roughness: 0.6, metalness: 0.2, transparent: true, alphaMap: alpha, envMapIntensity: 0.12 })
+      new THREE.MeshStandardMaterial({ color: '#0b110d', roughness: 0.6, metalness: 0.2, transparent: true, alphaMap: alpha, envMapIntensity: 0.12 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(0, 0, -30);
@@ -518,7 +522,6 @@ function init(root) {
     const ring = new THREE.Mesh(new THREE.RingGeometry(58, 58.6, 96), new THREE.MeshBasicMaterial({ color: '#22d3ee', transparent: true, opacity: 0.18 }));
     ring.rotation.x = -Math.PI / 2;
     ring.position.set(0, 0.05, -30);
-    scene.add(ring);
   }
 
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
@@ -785,8 +788,6 @@ function init(root) {
   STEPS.forEach((s, i) => { s.index = i; s.start = acc; acc += s.dur; s.end = acc; });
   const END = acc;
   const stepBy = Object.fromEntries(STEPS.map((s) => [s.key, s]));
-  const stageStart = {};
-  STEPS.forEach((s) => { if (stageStart[s.stage] === undefined) stageStart[s.stage] = s.start; });
   const pOf = (key, T) => { const s = stepBy[key]; return clamp01((T - s.start) / s.dur); };
 
   // LED behaviour: which step lights it, its colour and whether it flickers.
@@ -918,7 +919,15 @@ function init(root) {
   let labelsOn = true;
   function updateLabels(T) {
     const front = Math.cos(cur.az * D2R) > 0.05;
-    for (const l of labels) l.el.classList.toggle('on', labelsOn && front && T >= stepBy[l.step].end - 0.15);
+    // One label at a time: the most recently installed part, none in the final shot.
+    let show = null;
+    if (T < stepBy.final.start) {
+      for (const l of labels) {
+        const e = stepBy[l.step].end;
+        if (T >= e - 0.15 && (!show || e > stepBy[show.step].end)) show = l;
+      }
+    }
+    for (const l of labels) l.el.classList.toggle('on', labelsOn && front && l === show);
   }
 
   /* ---------------- Camera ---------------- */
@@ -966,8 +975,12 @@ function init(root) {
     cur.el = Math.asin(off.y / cur.r) / D2R;
     cur.az = Math.atan2(off.x, off.z) / D2R;
   }
-  controls.addEventListener('start', () => {
-    if (autoCam) { autoCam = false; ui.autocam.checked = false; }
+  // Dragging takes over the camera; the guided view resumes a few seconds later.
+  let camTimer = 0;
+  controls.addEventListener('start', () => { autoCam = false; clearTimeout(camTimer); });
+  controls.addEventListener('end', () => {
+    clearTimeout(camTimer);
+    camTimer = setTimeout(() => { syncCurFromCamera(); autoCam = true; }, 3500);
   });
 
   /* ---------------- Post-processing ---------------- */
@@ -980,19 +993,11 @@ function init(root) {
   /* ---------------- UI ---------------- */
   const ui = {
     play: root.querySelector('[data-act="play"]'),
-    restart: root.querySelector('[data-act="restart"]'),
-    prev: root.querySelector('[data-act="prev"]'),
-    next: root.querySelector('[data-act="next"]'),
-    scrub: root.querySelector('.rack3d-scrub'),
-    labels: root.querySelector('[data-act="labels"]'),
-    autocam: root.querySelector('[data-act="autocam"]'),
-    fs: root.querySelector('[data-act="fullscreen"]'),
     stageName: root.querySelector('.rack3d-stage-name'),
     stepText: root.querySelector('.rack3d-step-text'),
-    counter: root.querySelector('.rack3d-counter'),
-    chips: [...root.querySelectorAll('[data-stage]')],
   };
-  ui.scrub.max = String(Math.round(END * 100));
+  const SPEED = 1.5;  // plays the 64 s timeline in about 43 s
+  const HOLD = 8;     // seconds of final orbit before the build loops
 
   let T = 0, playing = false, pauseAt = null, lastStep = -1, started = false;
   function setPlaying(v) {
@@ -1010,36 +1015,6 @@ function init(root) {
     pauseAt = null;
     setPlaying(!playing);
   });
-  ui.restart.addEventListener('click', () => {
-    T = 0; pauseAt = null; setPlaying(true);
-    if (!autoCam) { autoCam = true; ui.autocam.checked = true; }
-    updateCamera(0, 0, true);
-  });
-  ui.prev.addEventListener('click', () => {
-    const i = stepIndexAt(T);
-    seek(T - STEPS[i].start > 0.35 ? STEPS[i].start : STEPS[Math.max(0, i - 1)].start, false);
-  });
-  ui.next.addEventListener('click', () => {
-    let i = stepIndexAt(T);
-    if (T >= STEPS[i].end - 0.02 && i < STEPS.length - 1) i++;
-    if (T >= STEPS[i].end - 0.02) return;
-    pauseAt = STEPS[i].end;
-    setPlaying(true);
-  });
-  ui.scrub.addEventListener('input', () => seek(Number(ui.scrub.value) / 100));
-  ui.labels.addEventListener('change', () => { labelsOn = ui.labels.checked; });
-  ui.autocam.addEventListener('change', () => {
-    autoCam = ui.autocam.checked;
-    if (autoCam) syncCurFromCamera();
-  });
-  ui.chips.forEach((chip) => chip.addEventListener('click', () => {
-    seek(stageStart[chip.dataset.stage]);
-    setPlaying(true);
-  }));
-  ui.fs && ui.fs.addEventListener('click', () => {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else root.requestFullscreen && root.requestFullscreen();
-  });
 
   function updateUI() {
     const i = stepIndexAt(T);
@@ -1048,12 +1023,8 @@ function init(root) {
       const s = STEPS[i];
       ui.stageName.textContent = `Stage ${s.stage} · ${STAGE_NAMES[s.stage]}`;
       ui.stepText.textContent = s.text;
-      ui.counter.textContent = `Step ${i + 1} / ${STEPS.length}`;
-      ui.chips.forEach((c) => c.classList.toggle('active', Number(c.dataset.stage) === s.stage));
       root.classList.toggle('is-complete', s.key === 'final');
     }
-    ui.scrub.value = String(Math.round(Math.min(T, END) * 100));
-    ui.scrub.style.setProperty('--p', `${(Math.min(T, END) / END) * 100}%`);
   }
 
   /* ---------------- Loop ---------------- */
@@ -1072,15 +1043,16 @@ function init(root) {
   new ResizeObserver(resize).observe(stageEl);
   resize();
   // Small screens: start with labels off so numbered tags don't crowd the rack.
-  if (stageEl.clientWidth < 480) { labelsOn = false; ui.labels.checked = false; }
+  if (stageEl.clientWidth < 480) labelsOn = false;
 
   let visible = false, raf = 0, last = 0;
   function frame(now) {
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
     if (playing) {
-      T += dt;
+      T += dt * SPEED;
       if (pauseAt !== null && T >= pauseAt) { T = pauseAt; pauseAt = null; setPlaying(false); }
+      if (T > END + HOLD) { T = 0; lastStep = -1; }
     }
     // After the timeline ends the final orbit keeps going while "playing".
     apply(Math.min(T, END));

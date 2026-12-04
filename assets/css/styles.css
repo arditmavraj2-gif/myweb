@@ -24,10 +24,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--ink); background: radial-gradient(1100px 600px at 85% -5%, rgba(29,94,63,.16), transparent 65%) no-repeat, var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
 a { color: var(--link); text-decoration: none; }
-#bg-tunnel { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; display: block; pointer-events: none; }
 a:hover { text-decoration: underline; }
 h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 .6em; letter-spacing: -0.02em; }
 h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 800; }
@@ -207,7 +206,7 @@ p { margin: 0 0 1em; }
 
 /* 3D rack assembly viewer */
 .rack3d { --rk-line: rgba(170, 200, 180, .16); }
-.rack3d-stage { position: relative; height: clamp(440px, 58vw, 720px); border-radius: 20px; overflow: hidden; border: 1px solid var(--rk-line); background: radial-gradient(900px 500px at 50% 20%, #0b2016, #040a07 70%); box-shadow: 0 30px 80px rgba(0,0,0,.45); touch-action: none; }
+.rack3d-stage { position: relative; height: clamp(440px, 58vw, 720px); border-radius: 20px; overflow: hidden; border: 1px solid var(--rk-line); background: radial-gradient(900px 500px at 50% 20%, #0b2016, #040a07 70%); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
 .rack3d-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; cursor: grab; }
 .rack3d-canvas:active { cursor: grabbing; }
 .rack3d-labels { position: absolute; inset: 0; pointer-events: none; }
@@ -215,40 +214,17 @@ p { margin: 0 0 1em; }
 .rack3d-stage-name { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .rack3d-step-text { font-size: 1.08rem; font-weight: 650; color: #fff; }
 .rack3d.is-complete .rack3d-step-text::before { content: "✓ "; color: #4ade80; }
-.rack3d-fs { position: absolute; z-index: 3; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--rk-line); background: rgba(4,11,7,.6); color: #dce6e0; display: grid; place-items: center; cursor: pointer; }
-.rack3d-fs svg { width: 18px; height: 18px; }
-.rack3d-fs:hover { border-color: rgba(201,120,58,.5); }
+.rack3d-fab { position: absolute; z-index: 3; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--rk-line); background: rgba(4,11,7,.7); color: #dce6e0; display: grid; place-items: center; cursor: pointer; transition: background .2s, border-color .2s; }
+.rack3d-fab:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.3); }
+.rack3d-fab svg { width: 18px; height: 18px; }
+.rack3d-play .i-pause, .rack3d.is-playing .rack3d-play .i-play { display: none; }
+.rack3d.is-playing .rack3d-play .i-pause { display: block; }
 .rack3d-loading { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; align-content: center; gap: 14px; color: #a2b0a7; font-weight: 600; }
 .rack3d-loading span { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(201,120,58,.2); border-top-color: var(--accent); animation: rk-spin 0.9s linear infinite; }
 @keyframes rk-spin { to { transform: rotate(360deg); } }
 .rack3d--ready .rack3d-loading, .rack3d--error .rack3d-loading { display: none; }
 .rack3d-fallback { display: none; position: absolute; inset: 0; place-items: center; color: #a2b0a7; margin: 0; }
 .rack3d--error .rack3d-fallback { display: grid; }
-.rack3d:fullscreen { background: #040a07; display: flex; flex-direction: column; padding: 16px; }
-.rack3d:fullscreen .rack3d-stage { flex: 1; height: auto; }
-
-.rack3d-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-top: 16px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--rk-line); background: rgba(4,11,7,.7); }
-.rack3d-buttons { display: flex; gap: 8px; }
-.rack3d-buttons button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--rk-line); background: rgba(255,255,255,.04); color: #dce6e0; display: grid; place-items: center; cursor: pointer; transition: border-color .2s, background .2s; }
-.rack3d-buttons button:hover { border-color: rgba(201,120,58,.5); background: rgba(201,120,58,.08); }
-.rack3d-buttons svg { width: 18px; height: 18px; }
-.rack3d-buttons .rack3d-play { background: var(--brand); border-color: var(--brand); color: #fff; }
-.rack3d-play .i-pause, .rack3d.is-playing .rack3d-play .i-play { display: none; }
-.rack3d.is-playing .rack3d-play .i-pause { display: block; }
-.rack3d-scrub { flex: 1 1 220px; min-width: 160px; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--accent) var(--p, 0%), rgba(255,255,255,.12) var(--p, 0%)); cursor: pointer; }
-.rack3d-scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(201,120,58,.3); }
-.rack3d-scrub::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(201,120,58,.3); }
-.rack3d-counter { font-size: .88rem; color: #a2b0a7; font-variant-numeric: tabular-nums; min-width: 92px; }
-.rack3d-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: #c7d2cb; cursor: pointer; }
-.rack3d-toggle input { accent-color: var(--accent); }
-
-.rack3d-stages { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-.rack3d-stages button { width: 100%; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--rk-line); background: rgba(255,255,255,.03); color: #a2b0a7; font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; text-align: left; transition: all .2s; }
-.rack3d-stages b { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; background: rgba(255,255,255,.08); color: #dce6e0; }
-.rack3d-stages button:hover { border-color: rgba(201,120,58,.45); color: #fff; }
-.rack3d-stages button.active { border-color: var(--accent); color: #fff; background: rgba(201,120,58,.1); }
-.rack3d-stages button.active b { background: var(--accent); color: #1a0d02; }
-.rack3d-hint { margin: 12px 0 0; font-size: .85rem; color: #84928a; }
 
 /* Component labels (positioned in 3D by CSS2DRenderer) */
 .rk-label { width: 0; height: 0; position: relative; opacity: 0; transition: opacity .45s ease; }
@@ -272,7 +248,7 @@ p { margin: 0 0 1em; }
 
 /* Footer */
 .footer { background: rgba(3, 8, 6, 0.82); border-top: 1px solid var(--line); color: #97a59c; padding: 80px 0 32px; font-size: .95rem; }
-.footer-grid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 40px; margin-bottom: 56px; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; margin-bottom: 56px; }
 .footer h4 { color: #fff; font-size: .95rem; margin-bottom: 16px; }
 .footer ul { list-style: none; margin: 0; padding: 0; }
 .footer li { margin-bottom: 10px; }
@@ -309,7 +285,6 @@ p { margin: 0 0 1em; }
   .utility { display: none; }
 }
 @media (max-width: 560px) {
-  .rack3d-stages { grid-template-columns: repeat(3, 1fr); }
   .rack3d-caption { left: 14px; top: 12px; }
   .rack3d-step-text { font-size: .95rem; }
   .grid-4, .stats { grid-template-columns: 1fr; }
