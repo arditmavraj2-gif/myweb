@@ -206,7 +206,7 @@ p { margin: 0 0 1em; }
 .onsite-intro .checklist { margin-top: 0; }
 
 /* 3D rack assembly viewer */
-.rack3d { --rk-line: rgba(148, 184, 230, .16); }
+.rack3d { --rk-line: rgba(170, 200, 180, .16); }
 .rack3d-stage { position: relative; height: clamp(440px, 58vw, 720px); border-radius: 20px; overflow: hidden; border: 1px solid var(--rk-line); background: radial-gradient(900px 500px at 50% 20%, #0b2016, #040a07 70%); box-shadow: 0 30px 80px rgba(0,0,0,.45); touch-action: none; }
 .rack3d-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; cursor: grab; }
 .rack3d-canvas:active { cursor: grabbing; }
