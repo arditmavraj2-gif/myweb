@@ -38,7 +38,7 @@ const icon = (name, sw = 1.8) =>
 
 // Seconds for each phase of a run.
 const T = { in: 1.0, proc: 1.05, ai: 2.4, transit: 0.85, out: 1.0, hold: 2.1, gap: 0.9 };
-const COL = { blue: '150,200,255', orange: '255,150,50', green: '70,225,160' };
+const COL = { blue: '220,242,228', orange: '255,150,50', green: '47,191,113' };
 const KIND_LABEL = { input: 'Trigger', recall: 'Data step', ai: 'AI Processor', action: 'Automation step', output: 'Output' };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -355,10 +355,10 @@ function init(root) {
       const s = states[i], dim = dimOf(e.lane), isSel = e.lane === sel;
       ctx.globalAlpha = dim;
       if (s.trav) {
-        ctx.strokeStyle = e.col === COL.orange ? 'rgba(255,170,95,0.6)' : e.col === COL.green ? 'rgba(80,225,165,0.55)' : 'rgba(125,180,255,0.6)';
+        ctx.strokeStyle = e.col === COL.orange ? 'rgba(255,170,95,0.6)' : e.col === COL.green ? 'rgba(47,191,113,0.6)' : 'rgba(47,191,113,0.5)';
         ctx.lineWidth = 1.9;
       } else {
-        ctx.strokeStyle = isSel && !vertical ? 'rgba(225,232,245,0.36)' : 'rgba(215,225,240,0.22)';
+        ctx.strokeStyle = isSel && !vertical ? 'rgba(225,238,230,0.36)' : 'rgba(215,230,220,0.22)';
         ctx.lineWidth = 1.4;
       }
       ctx.stroke(e.path);

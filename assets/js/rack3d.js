@@ -463,7 +463,7 @@ function init(root) {
     c.width = 4; c.height = 256;
     const g = c.getContext('2d');
     const grad = g.createLinearGradient(0, 0, 0, 256);
-    grad.addColorStop(0, '#0b1a30'); grad.addColorStop(0.6, '#071121'); grad.addColorStop(1, '#03070f');
+    grad.addColorStop(0, '#0b1d14'); grad.addColorStop(0.6, '#06120c'); grad.addColorStop(1, '#030805');
     g.fillStyle = grad; g.fillRect(0, 0, 4, 256);
     const bg = new THREE.CanvasTexture(c);
     bg.colorSpace = THREE.SRGBColorSpace;

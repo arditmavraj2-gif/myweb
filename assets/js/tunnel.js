@@ -26,10 +26,10 @@
     return c;
   }
   const PALETTE = [
-    { rgb: '45,212,191', sprite: null, w: 0.5 },   // teal
-    { rgb: '34,211,238', sprite: null, w: 0.33 },  // cyan
-    { rgb: '245,180,60', sprite: null, w: 0.1 },   // amber
-    { rgb: '220,255,250', sprite: null, w: 0.07 }, // near-white
+    { rgb: '34,170,90', sprite: null, w: 0.5 },    // green
+    { rgb: '22,128,61', sprite: null, w: 0.3 },    // dark green
+    { rgb: '255,138,31', sprite: null, w: 0.15 },  // orange
+    { rgb: '230,245,235', sprite: null, w: 0.05 }, // near-white
   ];
   PALETTE.forEach((p) => (p.sprite = makeGlow(p.rgb)));
   function pickColor() {
@@ -108,7 +108,7 @@
     ctx.lineWidth = 1;
     // Longitudinal lines along the walls, receding to the vanishing point.
     const zA = 0.5, zB = ZFAR;
-    ctx.strokeStyle = 'rgba(45,212,191,0.05)';
+    ctx.strokeStyle = 'rgba(34,160,90,0.05)';
     ctx.beginPath();
     for (let i = -4; i <= 4; i++) {
       const y = (i / 4) * TH, x = (i / 4) * TW;
@@ -126,7 +126,7 @@
       const a = fog(z) * 0.09;
       if (a < 0.004) continue;
       const [x1, y1] = proj(-TW, -TH, z), [x2, y2] = proj(TW, TH, z);
-      ctx.strokeStyle = `rgba(45,212,191,${a})`;
+      ctx.strokeStyle = `rgba(34,160,90,${a})`;
       ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
     }
   }
@@ -136,9 +136,9 @@
     for (const side of [-1, 1]) {
       const cx = side < 0 ? W * 0.04 : W * 0.96;
       const g = ctx.createRadialGradient(cx, H / 2, 0, cx, H / 2, Math.max(W, H) * 0.38);
-      g.addColorStop(0, 'rgba(45,212,191,0.2)');
-      g.addColorStop(0.45, 'rgba(34,211,238,0.06)');
-      g.addColorStop(1, 'rgba(34,211,238,0)');
+      g.addColorStop(0, 'rgba(34,160,90,0.2)');
+      g.addColorStop(0.45, 'rgba(22,128,61,0.06)');
+      g.addColorStop(1, 'rgba(22,128,61,0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     }
@@ -198,15 +198,15 @@
       const blur = Math.min(1, Math.abs(l.z - FOCUS) / (FOCUS * 1.6));
       ctx.font = `600 ${size.toFixed(1)}px Inter, system-ui, sans-serif`;
       ctx.fillStyle = l.amber
-        ? `rgba(245,180,60,${f * 0.4 * (1 - blur * 0.6)})`
-        : `rgba(94,234,212,${f * 0.5 * (1 - blur * 0.6)})`;
+        ? `rgba(255,150,60,${f * 0.4 * (1 - blur * 0.6)})`
+        : `rgba(110,205,145,${f * 0.5 * (1 - blur * 0.6)})`;
       ctx.fillText(l.text, sx, sy);
     }
 
     // Vignette keeps the edges and foreground content readable.
     const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.25, W / 2, H / 2, Math.max(W, H) * 0.75);
-    v.addColorStop(0, 'rgba(2,6,12,0)');
-    v.addColorStop(1, 'rgba(2,6,12,0.55)');
+    v.addColorStop(0, 'rgba(2,6,4,0)');
+    v.addColorStop(1, 'rgba(2,6,4,0.55)');
     ctx.fillStyle = v;
     ctx.fillRect(0, 0, W, H);
   }
