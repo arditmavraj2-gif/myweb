@@ -1,0 +1,140 @@
+// Workflow definitions for the AI Automation section (aiflow.js).
+//
+// To add a workflow, append an object to WORKFLOWS. Each step needs:
+//   title  – node label
+//   sub    – small caption under the label
+//   kind   – 'input' | 'recall' | 'ai' | 'action' | 'output'
+//            ('ai' nodes are the glowing orange AI processors)
+//   icon   – a key from ICONS in aiflow.js
+//   info   – what the step does (shown when a visitor clicks the node)
+//   manual / ai – illustrative time per item, shown in the node popover
+//   tools  – (optional, AI nodes) capabilities listed in the popover
+// `scenario` drives the manual-vs-AI comparison. All figures are
+// illustrative examples, not measured results.
+export const WORKFLOWS = [
+  {
+    id: 'sales',
+    name: 'Sales Automation',
+    short: 'Sales',
+    desc: 'Every inbound lead is captured, researched, scored and followed up within minutes, so no opportunity sits in an inbox overnight.',
+    scenario: { task: 'Qualifying 100 inbound leads', items: 100, unit: 'leads', manual: 25, ai: 2 },
+    steps: [
+      { title: 'Lead Capture', sub: 'Web · Email · Chat', kind: 'input', icon: 'inbox', manual: '2 min', ai: '2 sec',
+        info: 'Collects new leads from web forms, email and chat the moment they arrive and turns them into one clean record.' },
+      { title: 'Data Recall', sub: 'CRM history', kind: 'recall', icon: 'pencil', manual: '4 min', ai: '3 sec',
+        info: 'Pulls past conversations, company details and purchase history so the AI has full context on every lead.' },
+      { title: 'AI Sales Processor', sub: 'Lead intelligence', kind: 'ai', icon: 'ai', manual: '4 min', ai: '15 sec',
+        tools: ['Language model', 'Intent detection', 'Company enrichment'],
+        info: 'Reads each lead like an experienced rep: understands intent, budget signals and urgency, then decides the next best action.' },
+      { title: 'Lead Qualification', sub: 'Score & route', kind: 'action', icon: 'filter', manual: '1 min', ai: '1 sec',
+        info: 'Scores the lead against your ideal-customer profile and routes hot leads to the right salesperson instantly.' },
+      { title: 'CRM Update', sub: 'Contacts · Deals', kind: 'action', icon: 'users', manual: '1 min', ai: '1 sec',
+        info: 'Creates or updates the contact, company and deal in your CRM with clean, de-duplicated data.' },
+      { title: 'Automated Follow-up', sub: 'Email · SMS', kind: 'output', icon: 'send', manual: '3 min', ai: '5 sec',
+        info: 'Sends a personalised follow-up and offers meeting times. Your team steps in when a human touch matters.' },
+    ],
+  },
+  {
+    id: 'marketing',
+    name: 'Marketing Automation',
+    short: 'Marketing',
+    desc: 'Campaign data becomes on-brand content, scheduled posts and a live performance report without the copy-paste marathon.',
+    scenario: { task: 'Producing a 20-asset campaign', items: 20, unit: 'assets', manual: 40, ai: 4 },
+    steps: [
+      { title: 'Campaign Data', sub: 'Goals · Audience', kind: 'input', icon: 'bars', manual: '20 min', ai: '2 sec',
+        info: 'Gathers the brief, audience segments and past campaign results into one structured input.' },
+      { title: 'Data Recall', sub: 'Brand memory', kind: 'recall', icon: 'pencil', manual: '15 min', ai: '3 sec',
+        info: 'Recalls your brand voice, approved messaging and what worked in previous campaigns.' },
+      { title: 'AI Marketing Processor', sub: 'Strategy engine', kind: 'ai', icon: 'ai-in', manual: '40 min', ai: '20 sec',
+        tools: ['Language model', 'Audience analysis', 'Brand guidelines'],
+        info: 'Plans the campaign angle for each audience and channel, then briefs the content generator.' },
+      { title: 'Content Generation', sub: 'Copy · Visual briefs', kind: 'action', icon: 'sparkle', manual: '60 min', ai: '30 sec',
+        info: 'Drafts emails, social posts and ad variations in your brand voice, ready for a quick human review.' },
+      { title: 'Campaign Publishing', sub: 'Schedule · Post', kind: 'action', icon: 'megaphone', manual: '15 min', ai: '4 sec',
+        info: 'Schedules and publishes approved content across email and social channels at the best times.' },
+      { title: 'Analytics', sub: 'Live results', kind: 'output', icon: 'trend', manual: '10 min', ai: '3 sec',
+        info: 'Tracks opens, clicks and conversions, and feeds the learnings back into the next campaign.' },
+    ],
+  },
+  {
+    id: 'support',
+    name: 'Customer Support Automation',
+    short: 'Support',
+    desc: 'Routine questions get accurate, instant answers around the clock while your team focuses on the conversations that need them.',
+    scenario: { task: 'Resolving 100 routine support tickets', items: 100, unit: 'tickets', manual: 30, ai: 2.5 },
+    steps: [
+      { title: 'Customer Inquiry', sub: 'Email · Chat · Portal', kind: 'input', icon: 'message', manual: '2 min', ai: '1 sec',
+        info: 'Receives questions from every channel and groups them by customer and topic.' },
+      { title: 'AI Support Processor', sub: 'Intent & urgency', kind: 'ai', icon: 'ai', manual: '5 min', ai: '10 sec',
+        tools: ['Language model', 'Sentiment analysis', 'Priority rules'],
+        info: 'Understands what the customer needs, how urgent it is and whether it can be answered automatically or should go to a person.' },
+      { title: 'Knowledge Base', sub: 'Docs · Past tickets', kind: 'recall', icon: 'book', manual: '6 min', ai: '2 sec',
+        info: 'Finds the right answer in your documentation, policies and previously solved tickets.' },
+      { title: 'Automated Response', sub: 'Personalised reply', kind: 'action', icon: 'reply', manual: '4 min', ai: '5 sec',
+        info: 'Writes a clear, friendly reply with the exact steps and links the customer needs.' },
+      { title: 'Ticket Resolution', sub: 'Close & log', kind: 'output', icon: 'check-circle', manual: '1 min', ai: '1 sec',
+        info: 'Closes the ticket, logs the outcome and updates reporting. Anything unresolved is escalated with full context.' },
+    ],
+  },
+  {
+    id: 'data',
+    name: 'Data Processing Automation',
+    short: 'Data',
+    desc: 'Messy spreadsheets and exports are cleaned, enriched, validated and written to your systems, with no manual re-keying.',
+    scenario: { task: 'Processing 100 customer records', items: 100, unit: 'records', manual: 25, ai: 2 },
+    steps: [
+      { title: 'Raw Data', sub: 'CSV · Exports · APIs', kind: 'input', icon: 'table', manual: '2 min', ai: '1 sec',
+        info: 'Takes in raw records from spreadsheets, exports and connected apps, whatever the format.' },
+      { title: 'Data Recall', sub: 'Existing records', kind: 'recall', icon: 'pencil', manual: '4 min', ai: '2 sec',
+        info: 'Looks up matching customers and history so records are merged rather than duplicated.' },
+      { title: 'AI Data Processor', sub: 'Clean & enrich', kind: 'ai', icon: 'ai-in', manual: '6 min', ai: '12 sec',
+        tools: ['Language model', 'Entity matching', 'Format normalisation'],
+        info: 'Fixes typos and formats, fills missing fields, matches duplicates and categorises every record.' },
+      { title: 'Data Validation', sub: 'Rules · Checks', kind: 'action', icon: 'shield-check', manual: '2 min', ai: '1 sec',
+        info: 'Checks every record against your business rules and flags anything unusual for a person to review.' },
+      { title: 'Database Update', sub: 'CRM · ERP · SQL', kind: 'output', icon: 'database', manual: '1 min', ai: '1 sec',
+        info: 'Writes the clean, validated data to your database and business systems with a full audit trail.' },
+    ],
+  },
+  {
+    id: 'documents',
+    name: 'Document Automation',
+    short: 'Documents',
+    desc: 'Invoices, contracts and forms are read, extracted, double-checked and turned into finished reports automatically.',
+    scenario: { task: 'Extracting data from 100 invoices', items: 100, unit: 'invoices', manual: 20, ai: 1.5 },
+    steps: [
+      { title: 'Document Upload', sub: 'PDF · Scan · Email', kind: 'input', icon: 'file-up', manual: '1 min', ai: '1 sec',
+        info: 'Accepts PDFs, scans and email attachments from a shared inbox, folder or upload portal.' },
+      { title: 'AI Document Reader', sub: 'Vision + language', kind: 'ai', icon: 'ai', manual: '5 min', ai: '8 sec',
+        tools: ['Document vision', 'Language model', 'Layout understanding'],
+        info: 'Reads each document like a person would, including tables, handwriting and multi-page layouts.' },
+      { title: 'Information Extraction', sub: 'Fields · Tables', kind: 'action', icon: 'braces', manual: '4 min', ai: '2 sec',
+        info: 'Pulls out the fields you care about (dates, totals, parties, line items) into structured data.' },
+      { title: 'AI Verification', sub: 'Cross-checks', kind: 'ai', icon: 'ai-in', manual: '2 min', ai: '4 sec',
+        tools: ['Consistency checks', 'Totals & tax validation', 'Confidence scoring'],
+        info: 'A second AI pass cross-checks totals and fields, and sends low-confidence items to a person for review.' },
+      { title: 'Completed Report', sub: 'Ready to file', kind: 'output', icon: 'file-text', manual: '1 min', ai: '1 sec',
+        info: 'Produces the finished summary or export and files it in the right place automatically.' },
+    ],
+  },
+  {
+    id: 'reporting',
+    name: 'Business Reporting Automation',
+    short: 'Reporting',
+    desc: 'Numbers from every system are collected, analysed and explained in plain English on a dashboard that is always up to date.',
+    scenario: { task: 'Building the monthly business report', items: 1, unit: 'report', manual: 16, ai: 0.5 },
+    steps: [
+      { title: 'Business Data', sub: 'Sales · Finance · Ops', kind: 'input', icon: 'layers', manual: '2 h', ai: '5 sec',
+        info: 'Connects to your accounting, CRM, helpdesk and operations tools.' },
+      { title: 'Data Collection', sub: 'Sync & merge', kind: 'recall', icon: 'pencil', manual: '4 h', ai: '30 sec',
+        info: 'Collects and merges the numbers into one consistent dataset, so there is no more copy-paste between spreadsheets.' },
+      { title: 'AI Analysis', sub: 'Trends · Anomalies', kind: 'ai', icon: 'ai', manual: '5 h', ai: '1 min',
+        tools: ['Language model', 'Trend detection', 'Anomaly alerts'],
+        info: 'Finds the trends, outliers and drivers behind the numbers and explains them in plain English.' },
+      { title: 'Report Generation', sub: 'Charts · Summary', kind: 'action', icon: 'file-text', manual: '4 h', ai: '40 sec',
+        info: 'Builds the charts, tables and executive summary in your report template.' },
+      { title: 'Dashboard', sub: 'Always current', kind: 'output', icon: 'dashboard', manual: '1 h', ai: '5 sec',
+        info: 'Publishes everything to a live dashboard and sends the summary to your leadership team.' },
+    ],
+  },
+];

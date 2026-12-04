@@ -18,3 +18,9 @@ Open `index.html` in a browser to preview.
 
 ## Deploy
 Any static host works: Vercel, Netlify, Cloudflare Pages, or GitHub Pages.
+
+## AI Automation section
+
+The homepage `#automation` section is a live workflow engine (`assets/js/aiflow.js` + `assets/css/aiflow.css`).
+Workflows are defined in `assets/js/aiflow-workflows.js` — append an object there to add a new pipeline
+(steps with `kind: 'ai'` render as glowing orange AI processors). All time figures are illustrative.

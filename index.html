@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/aiflow.css">
 <script type="importmap">
 { "imports": { "three": "./assets/vendor/three/three.module.min.js", "three/addons/": "./assets/vendor/three/addons/" } }
 </script>
@@ -38,6 +39,7 @@
           <a href="services.html#consulting"><strong>vCIO &amp; Consulting</strong><span>Strategy, budgets, roadmaps</span></a>
           <a href="services.html#onsite"><strong>Structured Cabling</strong><span>Cat6, fiber, rack cleanups</span></a>
           <a href="services.html#onsite"><strong>Camera Installation</strong><span>IP cameras &amp; NVRs</span></a>
+          <a href="index.html#automation"><strong>AI Automation</strong><span>Workflows that run themselves</span></a>
         </div>
       </li>
       <li class="has-mega">
@@ -98,6 +100,85 @@
 <a href="services.html#network" class="card reveal" style="text-decoration:none;color:inherit"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-2h14v2"/></svg></div><h3>Network &amp; Infrastructure</h3><p>Firewalls, Wi-Fi, SD-WAN and structured cabling designed for uptime and growth.</p><span class="link-arrow">Learn more</span></a>
 <a href="services.html#backup" class="card reveal" style="text-decoration:none;color:inherit"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><h3>Backup &amp; Disaster Recovery</h3><p>Immutable backups and tested recovery plans so ransomware is an inconvenience, not a crisis.</p><span class="link-arrow">Learn more</span></a>
 <a href="services.html#consulting" class="card reveal" style="text-decoration:none;color:inherit"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div><h3>vCIO &amp; Strategy</h3><p>Quarterly business reviews, technology roadmaps and budgets aligned with your goals.</p><span class="link-arrow">Learn more</span></a></div>
+  </div>
+</section>
+
+<section class="section aiflow-section" id="automation">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">AI Automation</span>
+      <h2>Look inside a business that <span class="af-grad">runs on automation</span></h2>
+      <p class="lead">Six AI workflows running side by side in our automation engine: capturing leads, answering customers, reading documents and building reports while your team focuses on the work that matters. Click a workflow to follow it, or click any node to see what it does.</p>
+    </div>
+    <div class="aiflow" data-aiflow data-default="data">
+      <div class="af-tabs" role="tablist" aria-label="Automation workflows"></div>
+      <div class="af-window">
+        <div class="af-hud">
+          <div class="af-hud-id"><span class="af-live"><i></i>Live simulation</span><span class="af-hud-title">Apex Automation Engine</span></div>
+          <dl class="af-hud-stats">
+            <div><dt>Workflows</dt><dd>6</dd></div>
+            <div><dt>AI processors active</dt><dd data-af="active">0</dd></div>
+            <div><dt>Tasks completed</dt><dd data-af="tasks">18,240</dd></div>
+            <div class="af-hud-saved"><dt>Hours saved</dt><dd data-af="saved">1,462.5</dd></div>
+          </dl>
+          <div class="af-ctrl">
+            <button class="af-btn" data-af-act="play" data-state="playing" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <button class="af-btn" data-af-act="step" aria-label="Step forward" title="Step forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7z"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg></button>
+            <button class="af-btn" data-af-act="restart" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+          </div>
+        </div>
+        <div class="af-stage">
+          <canvas class="af-canvas" aria-hidden="true"></canvas>
+          <div class="af-layer"></div>
+          <div class="af-pop" role="dialog" aria-live="polite" hidden></div>
+        </div>
+        <div class="af-legend" aria-hidden="true">
+          <span><i class="lg-idle"></i>Waiting</span>
+          <span><i class="lg-run"></i>Processing</span>
+          <span><i class="lg-ai"></i>AI processor</span>
+          <span><i class="lg-done"></i>Completed</span>
+          <span><i class="lg-flow"></i>Data in transit</span>
+        </div>
+      </div>
+
+      <div class="af-detail">
+        <div class="af-info">
+          <span class="af-kicker">Selected workflow</span>
+          <h3 data-af-name>Data Processing Automation</h3>
+          <p data-af-desc></p>
+          <ol class="af-chain" data-af-steps></ol>
+          <div class="af-info-actions">
+            <button class="btn btn--primary af-watch" data-af-act="watch"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch the full run</button>
+            <a href="contact.html" class="btn btn--ghost">Automate this for my business</a>
+          </div>
+        </div>
+        <div class="af-race">
+          <div class="af-race-head">
+            <div><span class="af-kicker">Manual vs. AI · Illustrative example</span><h3 data-af-task>Processing 100 customer records</h3></div>
+            <button class="af-replay" data-af-act="replay"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button>
+          </div>
+          <div class="af-track af-track--m">
+            <div class="af-track-top"><span>Manual processing</span><b data-af-race="m-time">0 h</b></div>
+            <div class="af-bar"><i data-af-race="m-fill"></i></div>
+            <small data-af-race="m-items">0 / 100</small>
+          </div>
+          <div class="af-track af-track--a">
+            <div class="af-track-top"><span>AI automation</span><b data-af-race="a-time">0 h</b></div>
+            <div class="af-bar"><i data-af-race="a-fill"></i></div>
+            <small data-af-race="a-items">0 / 100</small><em class="af-track-done">✓ Finished</em>
+          </div>
+          <div class="af-clock" data-af-race="clock">Elapsed: 0 h</div>
+          <div class="af-stats">
+            <div><small>Manual</small><b data-af-race="s-manual">25 h</b></div>
+            <div class="is-ai"><small>With AI</small><b data-af-race="s-ai">2 h</b></div>
+            <div class="is-saved"><small>Time saved</small><b data-af-race="s-saved">23 h</b></div>
+            <div class="is-pct"><small>Less time</small><b data-af-race="s-pct">92%</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="af-note">All time figures and live counters in this section are <strong>illustrative examples</strong> based on typical small-business workloads, not verified or guaranteed results. Actual savings depend on your processes, data and the level of human review you choose.</p>
+      <noscript><p class="af-note">Enable JavaScript to see the live automation workflows.</p></noscript>
+    </div>
   </div>
 </section>
 
@@ -277,6 +358,7 @@
         <li><a href="services.html#network">Networking</a></li>
         <li><a href="services.html#backup">Backup &amp; DR</a></li>
         <li><a href="services.html#onsite">Cabling &amp; Cameras</a></li>
+        <li><a href="index.html#automation">AI Automation</a></li>
       </ul></div>
       <div><h4>Industries</h4><ul>
         <li><a href="index.html#industries">Healthcare</a></li>
@@ -306,5 +388,6 @@
 <script src="assets/js/tunnel.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/circuit.js"></script>
+<script type="module" src="assets/js/aiflow.js"></script>
 </body>
 </html>
