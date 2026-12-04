@@ -201,3 +201,6 @@
 @media (prefers-reduced-motion: reduce) {
   .af-live i { animation: none; }
 }
+@media (max-width: 560px) {
+  .af-tabs { margin: 0 -16px 14px; padding: 2px 16px 6px; }
+}

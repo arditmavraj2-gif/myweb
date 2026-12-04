@@ -83,14 +83,28 @@ p { margin: 0 0 1em; }
 .menu-toggle { display: none; background: none; border: 0; font-size: 1.6rem; cursor: pointer; color: var(--ink); }
 
 /* Hero */
-.hero { position: relative; overflow: hidden; background: radial-gradient(900px 500px at 90% 0%, rgba(240,163,94,.12), transparent 60%), linear-gradient(180deg, #fff, var(--gray)); padding: 140px 0 130px; border-bottom: 1px solid var(--line); }
-.hero .container, .page-hero .container { position: relative; z-index: 2; }
-.hero .container > div { max-width: 640px; }
-.hero p.lead { font-size: 1.2rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-.hero h1 .grad { color: var(--accent); }
+.hero { position: relative; overflow: hidden; padding: 110px 0 96px; min-height: min(780px, calc(100vh - 112px)); display: flex; align-items: center;
+  background:
+    radial-gradient(520px 520px at 74% 48%, rgba(31,35,40,.07), transparent 70%),
+    linear-gradient(90deg, #ffffff 0%, #ffffff 45%, #eef0f2 72%, #dcdfe2 100%);
+  border-bottom: 1px solid var(--line); }
+.hero-shade { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(64px, 11vw, 160px); background: linear-gradient(180deg, #3b3f44, #25282c); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-vword { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: "Orbitron", "Inter", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(2.4rem, 6.4vw, 6rem); line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.28); }
+.hero-inner { position: relative; z-index: 2; padding-right: clamp(80px, 13vw, 190px); }
+.hero-title { font-family: "Orbitron", "Inter", sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(2rem, 5.2vw, 4.4rem); line-height: 1.04; letter-spacing: .02em; color: #1f2328; margin: 0 0 28px; }
+.hero-title span { display: block; }
+.hero-title .in { padding-left: 1.9em; }
+.hero-title .accent { color: var(--accent); }
+.hero-sub { max-width: 460px; color: var(--muted); font-size: 1.02rem; margin: 0; }
+.hero-bottom { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 32px; margin-top: 48px; }
+.hero-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.hero-link:hover { color: var(--ink); text-decoration: none; }
+.hero-cta { display: inline-flex; align-items: center; gap: 14px; padding: 7px 7px 7px 18px; border-radius: 10px; background: var(--accent); color: #1f2328; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 8px 22px rgba(240,163,94,.35); transition: transform .2s, box-shadow .2s; }
+.hero-cta:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 10px 26px rgba(240,163,94,.45); }
+.hero-cta-ico { width: 30px; height: 30px; border-radius: 7px; background: #2b2f34; color: #fff; display: grid; place-items: center; }
 
 /* Page hero (inner pages) */
+.page-hero .container { position: relative; z-index: 2; }
 .page-hero { position: relative; overflow: hidden; background: radial-gradient(700px 360px at 92% 0%, rgba(240,163,94,.12), transparent 60%), var(--gray); padding: 96px 0 80px; border-bottom: 1px solid var(--line); }
 
 /* Cards / grids */
@@ -248,8 +262,14 @@ p { margin: 0 0 1em; }
   .mega { position: static; transform: none; width: auto; box-shadow: none; border: 0; padding: 0 0 0 12px; grid-template-columns: 1fr; display: none; opacity: 1; visibility: visible; }
   .has-mega.open .mega { display: grid; transform: none; }
   .has-mega:hover .mega { transform: none; }
-  .hero .container, .split, .grid-3, .grid-2, .onsite-intro { grid-template-columns: 1fr; }
-  .hero { padding: 80px 0 90px; }
+  .split, .grid-3, .grid-2, .onsite-intro { grid-template-columns: 1fr; }
+  .hero { padding: 72px 0 72px; min-height: 0; }
+  .hero-title .in { padding-left: 1.2em; }
+}
+@media (max-width: 700px) {
+  .hero-shade { width: 44px; }
+  .hero-vword { font-size: 2.3rem; -webkit-text-stroke-width: 1px; }
+  .hero .hero-inner { padding-right: 64px; }
   .section { padding: 72px 0; }
   .cta-band { padding: 40px 28px; }
   .form-row { grid-template-columns: 1fr; }
