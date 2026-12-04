@@ -463,7 +463,7 @@ function init(root) {
     c.width = 4; c.height = 256;
     const g = c.getContext('2d');
     const grad = g.createLinearGradient(0, 0, 0, 256);
-    grad.addColorStop(0, '#0b1d14'); grad.addColorStop(0.6, '#06120c'); grad.addColorStop(1, '#030805');
+    grad.addColorStop(0, '#f7f8f9'); grad.addColorStop(0.6, '#eceef0'); grad.addColorStop(1, '#e1e4e7');
     g.fillStyle = grad; g.fillRect(0, 0, 4, 256);
     const bg = new THREE.CanvasTexture(c);
     bg.colorSpace = THREE.SRGBColorSpace;
@@ -485,7 +485,7 @@ function init(root) {
   controls.target.set(0, 58, -28);
 
   // Lights
-  scene.add(new THREE.HemisphereLight('#d6e3da', '#0a110c', 0.45));
+  scene.add(new THREE.HemisphereLight('#ffffff', '#c4c8cd', 0.9));
   const key = new THREE.DirectionalLight('#ffffff', 2.1);
   key.position.set(130, 230, 170);
   key.castShadow = true;
@@ -513,7 +513,7 @@ function init(root) {
     const alpha = new THREE.CanvasTexture(c);
     const floor = new THREE.Mesh(
       new THREE.CircleGeometry(190, 72),
-      new THREE.MeshStandardMaterial({ color: '#0b110d', roughness: 0.6, metalness: 0.2, transparent: true, alphaMap: alpha, envMapIntensity: 0.12 })
+      new THREE.MeshStandardMaterial({ color: '#d3d6da', roughness: 0.8, metalness: 0.2, transparent: true, alphaMap: alpha, envMapIntensity: 0.12 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(0, 0, -30);

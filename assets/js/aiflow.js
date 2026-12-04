@@ -38,7 +38,7 @@ const icon = (name, sw = 1.8) =>
 
 // Seconds for each phase of a run.
 const T = { in: 1.0, proc: 1.05, ai: 2.4, transit: 0.85, out: 1.0, hold: 2.1, gap: 0.9 };
-const COL = { blue: '190,210,198', orange: '201,120,58', green: '63,148,103' };
+const COL = { blue: '130,136,144', orange: '240,163,94', green: '70,76,84' };
 const KIND_LABEL = { input: 'Trigger', recall: 'Data step', ai: 'AI Processor', action: 'Automation step', output: 'Output' };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -321,7 +321,7 @@ function init(root) {
     const h = e.at(head);
     ctx.globalAlpha = alpha * 0.6;
     ctx.drawImage(SPR[e.col], h[0] - 22, h[1] - 22, 44, 44);
-    ctx.fillStyle = 'rgba(235,240,236,0.75)';
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
     ctx.beginPath(); ctx.arc(h[0], h[1], 2.3, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 1;
   }
@@ -334,7 +334,7 @@ function init(root) {
     const states = edges.map((e) => edgeState(lanes[e.lane], e.key, tauOf(lanes[e.lane])));
 
     // Glow pools under active / finished nodes (drawn beneath the HTML nodes).
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = 'source-over';
     lanes.forEach((L) => {
       if (L.hidden) return;
       const dim = dimOf(L.i);
@@ -343,7 +343,7 @@ function init(root) {
         const ai = L.wf.steps[k].kind === 'ai';
         const col = nd.st === 'done' ? COL.green : ai ? COL.orange : COL.blue;
         const r = S * (nd.st === 'active' ? (ai ? 2.3 : 1.7) : 1.3);
-        ctx.globalAlpha = (nd.st === 'active' ? (ai ? 0.3 : 0.16) : 0.06) * dim;
+        ctx.globalAlpha = (nd.st === 'active' ? (ai ? 0.35 : 0.08) : 0) * dim;
         ctx.drawImage(SPR[col], nd.x - r, nd.y - r, r * 2, r * 2);
       });
     });
@@ -355,10 +355,10 @@ function init(root) {
       const s = states[i], dim = dimOf(e.lane), isSel = e.lane === sel;
       ctx.globalAlpha = dim;
       if (s.trav) {
-        ctx.strokeStyle = e.col === COL.orange ? 'rgba(201,130,75,0.45)' : e.col === COL.green ? 'rgba(63,148,103,0.5)' : 'rgba(63,148,103,0.4)';
+        ctx.strokeStyle = e.col === COL.orange ? 'rgba(240,163,94,0.75)' : 'rgba(70,76,84,0.45)';
         ctx.lineWidth = 1.9;
       } else {
-        ctx.strokeStyle = isSel && !vertical ? 'rgba(225,238,230,0.36)' : 'rgba(215,230,220,0.22)';
+        ctx.strokeStyle = isSel && !vertical ? 'rgba(40,46,54,0.3)' : 'rgba(40,46,54,0.16)';
         ctx.lineWidth = 1.4;
       }
       ctx.stroke(e.path);
@@ -366,13 +366,13 @@ function init(root) {
     ctx.globalAlpha = 1;
 
     // Ambient trickle along every line + the active data packets.
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = 'source-over';
     edges.forEach((e, i) => {
       const dim = dimOf(e.lane), span = e.len + 260;
       const s = mod(sim * 46 + e.seed * span, span);
       if (s < e.len) {
         const pt = e.at(s);
-        ctx.globalAlpha = 0.28 * dim;
+        ctx.globalAlpha = 0.35 * dim;
         ctx.drawImage(SPR[COL.blue], pt[0] - 7, pt[1] - 7, 14, 14);
       }
       if (states[i].p >= 0) comet(e, states[i].p, dim);
