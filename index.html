@@ -11,6 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
+<script type="importmap">
+{ "imports": { "three": "./assets/vendor/three/three.module.min.js", "three/addons/": "./assets/vendor/three/addons/" } }
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>">
 </head>
 <body>
@@ -155,11 +158,13 @@
 
 <section class="section section--dark onsite" id="onsite">
   <div class="container">
-    <div class="split">
+    <div class="onsite-intro">
       <div class="reveal">
         <span class="eyebrow">On-site &amp; physical infrastructure</span>
         <h2>We don't just manage your network. We build it.</h2>
         <p class="lead">Our field technicians handle the hands-on work: running copper and fiber, mounting cameras, building out network closets and leaving every rack cleaner than we found it.</p>
+      </div>
+      <div class="reveal">
         <ul class="checklist">
           <li><strong>Certified &amp; tested</strong>: every Cat6/Cat6A and fiber run is tested, labeled and documented.</li>
           <li><strong>Clean, code-compliant installs</strong>: plenum-rated cable, proper pathways, neat terminations.</li>
@@ -167,13 +172,38 @@
         </ul>
         <a href="contact.html" class="btn btn--primary">Schedule a Site Visit</a>
       </div>
-      <div class="reveal">
-        <div class="cable-visual"><canvas class="cables" aria-hidden="true"></canvas></div>
-        <div class="cable-legend" aria-hidden="true">
-          <span><i class="sw sw--fiber"></i>Fiber: light pulses</span>
-          <span><i class="sw sw--cat6"></i>Cat6: electrical signal</span>
+    </div>
+    <div class="rack3d reveal" data-rack3d>
+      <div class="rack3d-stage">
+        <div class="rack3d-caption" aria-live="polite">
+          <span class="rack3d-stage-name">Stage 1 · Rack frame</span>
+          <span class="rack3d-step-text">Setting the base frame and leveling feet</span>
         </div>
+        <button class="rack3d-fs" data-act="fullscreen" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="rack3d-loading" aria-hidden="true"><span></span>Loading 3D rack…</div>
+        <p class="rack3d-fallback">3D view unavailable in this browser.</p>
       </div>
+      <div class="rack3d-controls">
+        <div class="rack3d-buttons">
+          <button data-act="restart" aria-label="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button data-act="prev" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 5 9 12l10 7z" fill="currentColor"/></svg></button>
+          <button data-act="play" class="rack3d-play" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg></button>
+          <button data-act="next" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 5l10 7-10 7z" fill="currentColor"/></svg></button>
+        </div>
+        <input type="range" class="rack3d-scrub" min="0" max="6000" value="0" step="1" aria-label="Assembly timeline">
+        <span class="rack3d-counter">Step 1 / 27</span>
+        <label class="rack3d-toggle"><input type="checkbox" data-act="labels" checked> Labels</label>
+        <label class="rack3d-toggle"><input type="checkbox" data-act="autocam" checked> Auto camera</label>
+      </div>
+      <ol class="rack3d-stages">
+        <li><button data-stage="1"><b>1</b>Rack frame</button></li>
+        <li><button data-stage="2"><b>2</b>Power</button></li>
+        <li><button data-stage="3"><b>3</b>Network</button></li>
+        <li><button data-stage="4"><b>4</b>Servers</button></li>
+        <li><button data-stage="5"><b>5</b>Cabling</button></li>
+        <li><button data-stage="6"><b>6</b>Power on</button></li>
+      </ol>
+      <p class="rack3d-hint">Drag to orbit, scroll or pinch to zoom. Press play to resume the guided tour.</p>
     </div>
     <div class="grid grid-4 onsite-cards">
       <div class="card reveal"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v5M11 3v5"/><rect x="5" y="8" width="8" height="6" rx="1"/><path d="M9 14v3a4 4 0 0 0 4 4h6"/></svg></div><h3>Structured Cabling</h3><p>Cat6/Cat6A copper and single-mode or multimode fiber, from one drop to whole buildings.</p></div>
@@ -276,6 +306,5 @@
 <script src="assets/js/tunnel.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/circuit.js"></script>
-<script src="assets/js/cables.js"></script>
 </body>
 </html>

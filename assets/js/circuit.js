@@ -340,7 +340,7 @@
     // Only animate while visible on screen and the tab is active.
     let onScreen = true;
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
+      canvas._io = new IntersectionObserver((entries) => {
         onScreen = entries[0].isIntersecting;
         onScreen && !document.hidden ? start() : stop();
       }).observe(host);

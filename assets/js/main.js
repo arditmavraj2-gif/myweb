@@ -78,6 +78,19 @@
     });
   }
 
+  // 3D rack viewer: load Three.js only when the section is about to be seen
+  const rack = document.querySelector('[data-rack3d]');
+  if (rack) {
+    const src = new URL('rack3d.js', document.currentScript ? document.currentScript.src : location.href).href;
+    const load = () => import(src).catch((err) => { console.error(err); rack.classList.add('rack3d--error'); });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) { io.disconnect(); load(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(rack);
+    } else load();
+  }
+
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
 })();
