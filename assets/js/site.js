@@ -103,10 +103,7 @@
     note: $$('.hero-note span'),
     btns: $$('.hero-btns .btn'),
     lines: $$('.hero-title .ln > span'),
-    widgets: $$('.hero-widgets > *'),
-    bars: $$('.bars i'),
-    rev: $('.rev'),
-    interview: $('.interview')
+    rev: $('.rev')
   };
 
   if (!reduce) {
@@ -117,10 +114,7 @@
     gsap.set(heroBits.line, { scaleY: 0 });
     gsap.set(heroBits.railFoot, { opacity: 0, y: 20 });
     gsap.set(heroBits.lines, { yPercent: 115 });
-    gsap.set(heroBits.widgets, { opacity: 0, y: 70 });
-    gsap.set(heroBits.bars, { '--s': 0 });
     gsap.set(heroBits.rev, { opacity: 0, y: 70 });
-    gsap.set(heroBits.interview, { opacity: 0, x: -24 });
   }
 
   /* ---------- Loader ---------- */
@@ -164,11 +158,8 @@
       .fromTo(h.btns, { filter: 'blur(8px)', scale: 0.94 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1, stagger: 0.08 }, 0.25)
       .to(h.lines, { yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.3)
       .fromTo(h.note, { y: 12, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, stagger: 0.12 }, 0.45)
-      .to(h.widgets, { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, 0.55)
-      .to(h.bars, { '--s': 1, duration: 1.1, stagger: 0.07, ease: 'power3.out' }, 0.9)
       .to(h.rev, { opacity: 1, y: 0, duration: 1.2 }, 0.65)
-      .add(count(revNum, 14, REV[1].v, 2.2), 0.9)
-      .to(h.interview, { opacity: 1, x: 0, duration: 1 }, 0.8);
+      .add(count(revNum, 14, REV[1].v, 2.2), 0.9);
   }
 
   /* ---------- Card reveals ---------- */
