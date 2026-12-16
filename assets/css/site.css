@@ -90,7 +90,7 @@ html.lenis, html.lenis body { height: auto; }
 .rail-arrow svg { width: 1.8rem; height: 1.8rem; color: #555; }
 
 .hero-panel { position: absolute; left: 20.7rem; top: 2rem; right: 2rem; bottom: 1rem; border-radius: 4rem; background: linear-gradient(180deg, #fafafa, #f7f7f7 60%, #f9f9f9); overflow: hidden; }
-.hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: blur(1.5px); }
+.hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero-panel::after { /* soft vignette so text sits cleanly */
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(120% 90% at 50% 45%, rgba(250,250,250,0) 55%, rgba(250,250,250,.65) 100%);
