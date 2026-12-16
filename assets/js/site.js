@@ -39,13 +39,13 @@
     });
   });
 
-  /* ---------- Hero panel shape (top-right notch for the header tools) ---------- */
+  /* ---------- Hero panel shape (top-right notch for the Contact button) ---------- */
   var panel = $('.hero-panel');
   function shapePanel() {
     if (!desktop.matches) { panel.style.clipPath = ''; return; }
     var rem = parseFloat(getComputedStyle(doc).fontSize);
     var w = panel.offsetWidth, h = panel.offsetHeight;
-    var r = 4 * rem, ri = 3 * rem, nw = 26 * rem, nd = 6.5 * rem;
+    var r = 4 * rem, ri = 3 * rem, nw = 16.5 * rem, nd = 6.5 * rem;
     var x1 = w - nw;
     var d = 'M' + r + ',0 H' + (x1 - ri) +
       ' A' + ri + ',' + ri + ' 0 0 1 ' + x1 + ',' + ri +
@@ -96,11 +96,9 @@
   var heroBits = {
     canvas: $('.hero-gl'),
     nav: $$('.nav-pill'),
-    tools: $$('.hero-tools .tool'),
     rail: $$('.rail-ico'),
     line: $('.rail-line'),
     railFoot: $('.rail-foot'),
-    note: $$('.hero-note span'),
     btns: $$('.hero-btns .btn'),
     lines: $$('.hero-title .ln > span'),
     rev: $('.rev')
@@ -109,7 +107,7 @@
   if (!reduce) {
     gsap.set(panel, { opacity: 0 });
     gsap.set(heroBits.canvas, { opacity: 0, scale: 1.25, filter: 'blur(28px)' });
-    gsap.set([].concat(heroBits.nav, heroBits.tools, heroBits.note, heroBits.btns), { opacity: 0 });
+    gsap.set([].concat(heroBits.nav, heroBits.btns), { opacity: 0 });
     gsap.set(heroBits.rail, { opacity: 0, scale: 0.6 });
     gsap.set(heroBits.line, { scaleY: 0 });
     gsap.set(heroBits.railFoot, { opacity: 0, y: 20 });
@@ -148,16 +146,14 @@
     var h = heroBits;
     var t = gsap.timeline({ defaults: { ease: 'expo.out' } });
     t.to(panel, { opacity: 1, duration: 0.8, ease: 'power1.out' }, 0)
-      .to(h.canvas, { opacity: 1, scale: 1, filter: 'blur(1.5px)', duration: 2.2, ease: 'power2.out' }, 0)
+      .to(h.canvas, { opacity: 1, scale: 1, filter: 'blur(0px)', clearProps: 'filter', duration: 2.2, ease: 'power2.out' }, 0)
       .fromTo(h.nav, { y: -12, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, stagger: 0.09 }, 0.15)
-      .fromTo(h.tools, { scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, stagger: 0.08 }, 0.25)
       .to(h.rail.slice(0, 1), { opacity: 1, scale: 1, duration: 0.8 }, 0.2)
       .to(h.line, { scaleY: 1, duration: 0.9, ease: 'power3.inOut' }, 0.35)
       .to(h.rail.slice(1), { opacity: 1, scale: 1, duration: 0.8, stagger: 0.09 }, 0.6)
       .to(h.railFoot, { opacity: 1, y: 0, duration: 1 }, 0.3)
       .fromTo(h.btns, { filter: 'blur(8px)', scale: 0.94 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1, stagger: 0.08 }, 0.25)
       .to(h.lines, { yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.3)
-      .fromTo(h.note, { y: 12, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, stagger: 0.12 }, 0.45)
       .to(h.rev, { opacity: 1, y: 0, duration: 1.2 }, 0.65)
       .add(count(revNum, 14, REV[1].v, 2.2), 0.9);
   }

@@ -103,8 +103,6 @@ html.lenis, html.lenis body { height: auto; }
 .nav-pill.is-active { background: var(--lime); }
 .nav-pill:not(.is-active):hover { background: rgba(0,0,0,.04); }
 
-.hero-note { left: calc(100% - 25.7rem); top: 13.8rem; font-size: 1.6rem; line-height: 1.9rem; color: #2f2d30; }
-.hero-note span { display: block; }
 
 .hero-copy { left: 3.8rem; top: calc(50% - 14rem); }
 .hero-btns { display: flex; gap: 2rem; }
@@ -122,9 +120,7 @@ html.lenis, html.lenis body { height: auto; }
 .rev-pager button.is-on { background: var(--ink); color: #fff; }
 .rev-pager button:not(.is-on):hover { background: rgba(0,0,0,.06); }
 
-.hero-tools { position: absolute; right: 16.5rem; top: 3rem; z-index: 3; display: flex; gap: .3rem; }
 .tool { width: 4.4rem; height: 4.4rem; border-radius: 50%; display: grid; place-items: center; font-size: 2.4rem; transition: background-color .3s; }
-.hero-tools .tool { background: var(--lime); }
 .tool:hover { background: var(--lime-2); }
 .tool--dark { background: var(--ink); color: #fff; }
 .tool--dark:hover { background: #2c2a2d; }
@@ -252,12 +248,11 @@ html.lenis, html.lenis body { height: auto; }
   .logo { left: 2rem; top: 2.4rem; }
   .hdr-cta { right: 1.6rem; top: 1.6rem; height: 4.4rem; font-size: 1.6rem; }
   .hero { height: auto; min-height: 0; padding: 8rem 1.2rem 1.2rem; }
-  .rail, .hero-tools { display: none; }
+  .rail { display: none; }
   .hero-panel { position: relative; inset: auto; border-radius: 3rem; padding: 2rem 2rem 2.4rem; display: flex; flex-direction: column; min-height: calc(100svh - 9.2rem); }
   .hero-panel > :not(canvas) { position: relative; inset: auto; left: auto; right: auto; top: auto; bottom: auto; transform: none; }
   .hero-nav { gap: .8rem; overflow-x: auto; scrollbar-width: none; margin: 0 -2rem; padding: 0 2rem; }
   .nav-pill { font-size: 1.6rem; height: 4.2rem; flex: none; }
-  .hero-note { order: 2; margin-top: 3.4rem; font-size: 1.5rem; line-height: 1.8rem; }
   .hero-copy { order: 3; margin-top: auto; padding-top: 4rem; }
   .hero-title { font-size: clamp(3.8rem, 10vw, 6.4rem); line-height: 1.04; }
   .hero-btns { gap: 1.2rem; }
