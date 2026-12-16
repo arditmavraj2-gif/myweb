@@ -1003,14 +1003,14 @@ function init(root) {
   function setPlaying(v) {
     playing = v;
     root.classList.toggle('is-playing', v);
-    ui.play.setAttribute('aria-label', v ? 'Pause' : 'Play');
+    if (ui.play) ui.play.setAttribute('aria-label', v ? 'Pause' : 'Play');
   }
   function seek(t, keepPlaying = true) {
     T = Math.max(0, Math.min(END, t));
     pauseAt = null;
     if (!keepPlaying) setPlaying(false);
   }
-  ui.play.addEventListener('click', () => {
+  if (ui.play) ui.play.addEventListener('click', () => {
     if (!playing && T >= END - 0.01) T = 0;
     pauseAt = null;
     setPlaying(!playing);
@@ -1021,8 +1021,8 @@ function init(root) {
     if (i !== lastStep) {
       lastStep = i;
       const s = STEPS[i];
-      ui.stageName.textContent = `Stage ${s.stage} · ${STAGE_NAMES[s.stage]}`;
-      ui.stepText.textContent = s.text;
+      if (ui.stageName) ui.stageName.textContent = `Stage ${s.stage} · ${STAGE_NAMES[s.stage]}`;
+      if (ui.stepText) ui.stepText.textContent = s.text;
       root.classList.toggle('is-complete', s.key === 'final');
     }
   }

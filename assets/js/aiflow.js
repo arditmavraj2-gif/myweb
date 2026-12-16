@@ -39,7 +39,6 @@ const icon = (name, sw = 1.8) =>
 // Seconds for each phase of a run.
 const T = { in: 1.0, proc: 1.05, ai: 2.4, transit: 0.85, out: 1.0, hold: 2.1, gap: 0.9 };
 const COL = { blue: '130,136,144', orange: '240,163,94', green: '70,76,84' };
-const KIND_LABEL = { input: 'Trigger', recall: 'Data step', ai: 'AI Processor', action: 'Automation step', output: 'Output' };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mod = (a, n) => ((a % n) + n) % n;
@@ -129,15 +128,14 @@ function init(root) {
   // ---------- DOM ----------
   tabsEl.innerHTML = lanes.map((L) => `
     <button class="af-tab" role="tab" data-lane="${L.i}" aria-selected="false">
-      <span class="af-tab-dot"></span><span class="af-tab-name">${esc(L.wf.short)}</span>
-      <span class="af-tab-save">−${pctSaved(L.wf.scenario)}%</span><span class="af-tab-bar"><i></i></span>
+      <span class="af-tab-dot"></span><span class="af-tab-name">${esc(L.wf.short)}</span><span class="af-tab-bar"><i></i></span>
     </button>`).join('');
   lanes.forEach((L) => { L.tab = tabsEl.children[L.i]; L.tabBar = L.tab.querySelector('i'); });
 
   const mkHub = (cls, ic, label) => {
     const el = document.createElement('div');
     el.className = 'af-hub ' + cls;
-    el.innerHTML = `<span class="af-hub-core">${icon(ic)}</span><span class="af-hub-label">${label}</span>`;
+    el.innerHTML = `<span class="af-hub-core">${icon(ic)}</span>`;
     layer.appendChild(el);
     return el;
   };
@@ -148,7 +146,7 @@ function init(root) {
     const t = document.createElement('button');
     t.className = 'af-lane-title';
     t.dataset.lane = L.i;
-    t.innerHTML = `<span>${esc(L.wf.name)}</span><em>−${pctSaved(L.wf.scenario)}% time</em><i class="af-lane-ok">${icon('check', 2.6)} Completed</i>`;
+    t.innerHTML = `<span>${esc(L.wf.name)}</span>`;
     layer.appendChild(t);
     L.title = t;
     L.wf.steps.forEach((s, k) => {
@@ -159,7 +157,7 @@ function init(root) {
       b.setAttribute('aria-label', `${s.title} (${L.wf.name}, step ${k + 1}). Show details`);
       b.innerHTML = `<span class="af-box">${icon(s.icon)}<span class="af-check">${icon('check', 3)}</span></span>
         <span class="af-port af-port--in"></span><span class="af-port af-port--out"></span>
-        <span class="af-label"><b>${esc(s.title)}</b><small>${esc(s.sub)}</small></span>`;
+        <span class="af-label"><b>${esc(s.title)}</b></span>`;
       layer.appendChild(b);
       L.nodes.push({ el: b, st: 'idle', x: 0, y: 0 });
     });
@@ -406,10 +404,10 @@ function init(root) {
       L.nodes.forEach((nd) => nd.el.classList.toggle('is-sel', L.i === i));
     });
     const wf = WORKFLOWS[i];
-    detail.name.textContent = wf.name;
-    detail.desc.textContent = wf.desc;
-    detail.task.textContent = wf.scenario.task;
-    detail.steps.innerHTML = wf.steps.map((s) =>
+    if (detail.name) detail.name.textContent = wf.name;
+    if (detail.desc) detail.desc.textContent = wf.desc;
+    if (detail.task) detail.task.textContent = wf.scenario.task;
+    if (detail.steps) detail.steps.innerHTML = wf.steps.map((s) =>
       `<li class="${s.kind === 'ai' ? 'is-ai' : ''}">${esc(s.title)}</li>`).join('');
     if (vertical) layout();
     if (opts.race !== false) race.start();
@@ -423,16 +421,8 @@ function init(root) {
     pop.className = 'af-pop' + (s.kind === 'ai' ? ' af-pop--ai' : '');
     pop.innerHTML = `
       <button class="af-pop-x" aria-label="Close details">×</button>
-      <span class="af-pop-kind">${KIND_LABEL[s.kind]} · Step ${k + 1} of ${wf.steps.length}</span>
       <h4>${esc(s.title)}</h4>
-      <p>${esc(s.info)}</p>
-      ${s.tools ? `<div class="af-pop-tools">${s.tools.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
-      <div class="af-pop-time">
-        <div><small>Manual, per item</small><b>${esc(s.manual)}</b></div>
-        <span aria-hidden="true">→</span>
-        <div class="is-ai"><small>Automated</small><b>${esc(s.ai)}</b></div>
-      </div>
-      <span class="af-pop-status" data-af-pop-status></span>`;
+      <p>${esc(s.info)}</p>`;
     pop.hidden = false;
     pop.querySelector('.af-pop-x').addEventListener('click', closePop);
     positionPop();
@@ -486,8 +476,10 @@ function init(root) {
   function setPlaying(v) {
     playing = v;
     root.classList.toggle('af--paused', !v);
-    playBtn.setAttribute('aria-label', v ? 'Pause' : 'Play');
-    playBtn.dataset.state = v ? 'playing' : 'paused';
+    if (playBtn) {
+      playBtn.setAttribute('aria-label', v ? 'Pause' : 'Play');
+      playBtn.dataset.state = v ? 'playing' : 'paused';
+    }
     if (v) kick(); else redraw();
   }
   function restart() {
@@ -530,7 +522,7 @@ function init(root) {
   });
 
   // ---------- Manual vs AI comparison ----------
-  const race = (() => {
+  const race = !$('.af-race') ? { start() {} } : (() => {
     const q = (s) => $(`[data-af-race="${s}"]`);
     const el = {
       box: $('.af-race'), mFill: q('m-fill'), aFill: q('a-fill'), mTime: q('m-time'), aTime: q('a-time'),

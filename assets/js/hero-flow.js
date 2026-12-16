@@ -29,15 +29,15 @@
 
   // Normalised positions inside the flow region (x: column, y: row).
   const NODES = [
-    { id: 'mail', label: 'Email', icon: 'mail', x: 0, y: 0.18 },
-    { id: 'form', label: 'Web form', icon: 'form', x: 0, y: 0.5 },
-    { id: 'file', label: 'Invoice', icon: 'file', x: 0, y: 0.82 },
-    { id: 'ai', label: 'AI processor', ai: true, x: 0.36, y: 0.5 },
-    { id: 'crm', label: 'CRM', icon: 'users', x: 0.68, y: 0.2 },
-    { id: 'val', label: 'Validate', icon: 'shield', x: 0.68, y: 0.5 },
-    { id: 'tic', label: 'Support', icon: 'chat', x: 0.68, y: 0.8 },
-    { id: 'rep', label: 'Report', icon: 'bars', x: 1, y: 0.33 },
-    { id: 'not', label: 'Notify', icon: 'send', x: 1, y: 0.68 },
+    { id: 'mail', icon: 'mail', x: 0, y: 0.18 },
+    { id: 'form', icon: 'form', x: 0, y: 0.5 },
+    { id: 'file', icon: 'file', x: 0, y: 0.82 },
+    { id: 'ai', ai: true, x: 0.36, y: 0.5 },
+    { id: 'crm', icon: 'users', x: 0.68, y: 0.2 },
+    { id: 'val', icon: 'shield', x: 0.68, y: 0.5 },
+    { id: 'tic', icon: 'chat', x: 0.68, y: 0.8 },
+    { id: 'rep', icon: 'bars', x: 1, y: 0.33 },
+    { id: 'not', icon: 'send', x: 1, y: 0.68 },
   ];
   const byId = {};
   NODES.forEach(n => { byId[n.id] = n; n.flash = 0; n.busy = 0; n.done = 0; });
@@ -199,12 +199,6 @@
           ctx.beginPath(); ctx.moveTo(cx - 3, cy); ctx.lineTo(cx - 0.8, cy + 2.2); ctx.lineTo(cx + 3.2, cy - 2.2); ctx.stroke();
           ctx.globalAlpha = compact ? 0.2 : 1;
         }
-      }
-      if (!compact) {
-        ctx.fillStyle = `rgba(${INK},${n.ai ? 0.7 : 0.5})`;
-        ctx.font = `${n.ai ? 600 : 500} 11px Inter, sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        ctx.fillText(n.label, n.px, n.py + n.r + (n.ai ? 14 : 8));
       }
     });
     ctx.restore();

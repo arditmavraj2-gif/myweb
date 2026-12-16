@@ -204,3 +204,6 @@
 @media (max-width: 560px) {
   .af-tabs { margin: 0 -16px 14px; padding: 2px 16px 6px; }
 }
+
+/* Desktop shows every workflow at once with its own title, so the tab row is only needed on small screens. */
+@media (min-width: 760px) { .af-tabs { display: none; } }
