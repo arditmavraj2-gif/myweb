@@ -214,11 +214,6 @@ html.lenis, html.lenis body { height: auto; }
 .gallery.is-all .g-more { display: flex; }
 .gallery.is-all .g-img { height: calc(var(--sh) * 1rem); border-radius: 1rem; }
 .gallery.is-all .g-cap { display: none; }
-/* desktop scroll-driven gallery: items are placed by JS between two measured layouts */
-.gallery.is-free { top: 0; bottom: 0; left: 0; right: 0; display: block; }
-.gallery.is-free .g-item { position: absolute; display: block; margin: 0; }
-.gallery.is-free .g-img { width: 100%; height: 100%; }
-.gallery.is-free .g-cap { position: absolute; left: 0; bottom: calc(100% + 1.3rem); margin: 0; }
 .cases-bar { position: absolute; left: 4.3rem; right: 5.5rem; bottom: 3.1rem; display: flex; align-items: center; justify-content: space-between; }
 .scroll-hint { font-size: 1.6rem; width: 20rem; }
 .btn--works { height: 4.6rem; padding: 0 2rem; }

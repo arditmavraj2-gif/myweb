@@ -5,9 +5,8 @@
   if (!window.gsap || !window.ScrollTrigger) { doc.classList.remove('js'); document.body.classList.remove('is-loading'); return; }
   window.__allvraReady = true;
 
-  var gsap = window.gsap, ST = window.ScrollTrigger, Flip = window.Flip;
+  var gsap = window.gsap, ST = window.ScrollTrigger;
   gsap.registerPlugin(ST);
-  if (Flip) gsap.registerPlugin(Flip);
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -272,109 +271,25 @@
     ST.refresh();
   }
 
-  /* ---------- Cases, desktop: the stage pins; scrolling folds the gallery out into the full strip and back ---------- */
-  var casesST = null;
+  /* ---------- Cases, desktop: the big title drifts up into place and the full gallery rises with the section ---------- */
   function casesDesktop() {
     var stage = $('.cases-stage'), gal = $('[data-gallery]');
-    var items = $$('.g-item', gal), caps = $$('.g-cap', gal);
-    var A = [], B = [];
-    var isMore = items.map(function (it) { return it.classList.contains('g-more'); });
-    var PROPS = 'left,top,width,height,x,opacity';
-
-    function measure() {
-      var gy = gsap.getProperty(gal, 'y');
-      gsap.set(gal, { y: 0 });
-      gsap.set(items, { clearProps: PROPS });
-      gal.classList.remove('is-free', 'is-all');
-      var sr = stage.getBoundingClientRect();
-      var box = function (it) {
-        var r = $('.g-img', it).getBoundingClientRect();
-        return { left: r.left - sr.left, top: r.top - sr.top, width: r.width, height: r.height };
-      };
-      var a = items.map(box);
-      gal.classList.add('is-all');
-      B = items.map(box);
-      gal.classList.remove('is-all');
-      A = a.map(function (r, i) { return isMore[i] ? { left: B[i].left + 300, top: B[i].top, width: B[i].width, height: B[i].height } : r; });
-      gal.classList.add('is-free');
-      items.forEach(function (it, i) { gsap.set(it, { left: A[i].left, top: A[i].top, width: A[i].width, height: A[i].height, opacity: isMore[i] ? 0 : 1 }); });
-      gsap.set(gal, { y: gy });
-    }
-    measure();
-
-    var tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
-    tl.fromTo(caps, { '--capm': 1 }, { '--capm': 0, duration: 0.15, ease: 'none' }, 0);
-    items.forEach(function (it, i) {
-      tl.fromTo(it, {
-        left: function () { return A[i].left; }, top: function () { return A[i].top; },
-        width: function () { return A[i].width; }, height: function () { return A[i].height; }, opacity: isMore[i] ? 0 : 1
-      }, {
-        left: function () { return B[i].left; }, top: function () { return B[i].top; },
-        width: function () { return B[i].width; }, height: function () { return B[i].height; }, opacity: 1, duration: 1
-      }, 0.05 + i * 0.025);
-    });
-    tl.to({}, { duration: 0.55 });
-    var back = tl.duration();
-    items.forEach(function (it, i) {
-      tl.to(it, {
-        left: function () { return A[i].left; }, top: function () { return A[i].top; },
-        width: function () { return A[i].width; }, height: function () { return A[i].height; }, opacity: isMore[i] ? 0 : 1, duration: 1
-      }, back + (items.length - 1 - i) * 0.025);
-    });
-    tl.to(caps, { '--capm': 1, duration: 0.2, ease: 'none' });
-    tl.to({}, { duration: 0.2 });
-
-    // the big title drifts up into place, the gallery rises as the section arrives
     var t1 = gsap.fromTo('.cases-title span', { y: function () { return window.innerHeight * 0.38; } }, {
       y: 0, ease: 'none', scrollTrigger: { trigger: stage, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true }
     });
-    var t2 = gsap.fromTo(gal, { y: 220 }, { y: 0, ease: 'none', scrollTrigger: { trigger: stage, start: 'top 95%', end: 'top top', scrub: true } });
-
-    var onRefreshInit = function () { measure(); };
-    ST.addEventListener('refreshInit', onRefreshInit);
-    casesST = ST.create({
-      trigger: stage, start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * 1.7); },
-      pin: true, scrub: 0.8, animation: tl, invalidateOnRefresh: true, anticipatePin: 1
-    });
-
+    var t2 = gsap.fromTo(gal, { y: 220 }, { y: 0, ease: 'none', scrollTrigger: { trigger: stage, start: 'top 95%', end: 'top 15%', scrub: true } });
     return function () {
-      ST.removeEventListener('refreshInit', onRefreshInit);
-      casesST = null;
       t1.scrollTrigger && t1.scrollTrigger.kill(); t2.scrollTrigger && t2.scrollTrigger.kill();
-      gal.classList.remove('is-free');
-      gsap.set(items, { clearProps: PROPS });
       gsap.set(gal, { clearProps: 'transform' });
+      gsap.set('.cases-title span', { clearProps: 'transform' });
     };
   }
 
-  /* ---------- All Works button ---------- */
+  /* ---------- All Works button: every case is already shown, so it brings the gallery into view ---------- */
   function initWorks() {
-    var btn = $('[data-works]'), gal = $('[data-gallery]');
-    if (!btn || !gal) return;
-    var busy = false;
-    btn.addEventListener('click', function () {
-      // desktop: jump to the point of the pinned section where every case is laid out
-      if (casesST) {
-        var y = casesST.start + (casesST.end - casesST.start) * 0.47;
-        if (lenis) lenis.scrollTo(y, { duration: 1.6 }); else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-        return;
-      }
-      if (busy) return;
-      var toAll = !gal.classList.contains('is-all');
-      btn.setAttribute('aria-expanded', toAll);
-      if (reduce || !Flip) { gal.classList.toggle('is-all', toAll); return; }
-      busy = true;
-      var items = $$('.g-item', gal);
-      var state = Flip.getState(items);
-      gal.classList.toggle('is-all', toAll);
-      Flip.from(state, {
-        duration: 0.9, ease: 'power3.inOut', absolute: true, stagger: 0.02,
-        onEnter: function (els) { return gsap.fromTo(els, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.05, ease: 'power3.out' }); },
-        onLeave: function (els) { return gsap.to(els, { opacity: 0, duration: 0.3 }); },
-        onComplete: function () { busy = false; ST.refresh(); }
-      });
-      if (lenis) lenis.resize();
-    });
+    var btn = $('[data-works]'), stage = $('.cases-stage');
+    if (!btn || !stage) return;
+    btn.addEventListener('click', function () { scrollToEl(stage); });
   }
   function boot() {
   if (reduce) {
