@@ -20,7 +20,7 @@
     lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
     lenis.on('scroll', ST.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(120, 16); // during the loader a hiccup pauses the animation instead of skipping it
     lenis.stop();
   }
   function scrollToEl(el) {
@@ -125,11 +125,27 @@
 
   /* ---------- Loader ---------- */
   var loader = $('.loader');
-  function startSite() {
+  var prepped = false;
+  function prepSite() { // heavy setup, run while the loader is still and covering the page
+    if (prepped) return;
+    prepped = true;
     document.body.classList.remove('is-loading');
-    if (lenis) lenis.start();
-    heroIntro();
     initScroll();
+  }
+  function startSite() {
+    prepSite();
+    if (lenis) { gsap.ticker.lagSmoothing(0); lenis.start(); }
+    heroIntro();
+    window.dispatchEvent(new Event('allvra:start'));
+  }
+  // play the loader once the 3D hero has finished its startup work and the font is in, so nothing interrupts it
+  function whenReady(cb) {
+    var done = false, gl = !!window.__allvraGL, fonts = false;
+    function go() { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(cb); }); }
+    function check() { if (gl && fonts) go(); }
+    window.addEventListener('allvra:gl', function () { gl = true; check(); });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { fonts = true; check(); });
+    setTimeout(go, 1400);
   }
 
   /* ---------- Hero intro ---------- */
@@ -381,26 +397,33 @@
     startSite();
   } else {
     var chars = $$('.loader-word span');
-    var lm = $$('.lm'); // outer left, base, outer right, inner left, inner right
-    var tl = gsap.timeline();
-    // same order as the brand animation: left side, base, right side, the base opens, the inner mountain, then the name
-    tl.to(lm[0], { attr: { 'stroke-dashoffset': 0 }, duration: 0.3, ease: 'sine.in' }, 0.1)
-      .to(lm[1], { attr: { 'stroke-dashoffset': 0 }, duration: 0.25, ease: 'none' }, 0.4)
-      .to(lm[2], { attr: { 'stroke-dashoffset': 0 }, duration: 0.28, ease: 'sine.out' }, 0.65)
-      .to('.lm-gap', { opacity: 0, duration: 0.28, ease: 'power1.inOut' }, 0.75)
-      .to(lm[3], { attr: { 'stroke-dashoffset': 0 }, duration: 0.28, ease: 'sine.in' }, 1.0)
-      .to(lm[4], { attr: { 'stroke-dashoffset': 0 }, duration: 0.3, ease: 'sine.out' }, 1.25)
-      .to('.loader-mark', { scale: 1.04, duration: 0.18, ease: 'power2.out' }, 1.58)
-      .to('.loader-mark', { scale: 1, duration: 0.28, ease: 'power2.inOut' }, 1.76)
-      .to(chars, { opacity: 1, duration: 0.35, stagger: 0.06, ease: 'power1.inOut' }, 1.65)
+    var lm = $$('.lm'), gap = $('.lm-gap');
+    // the mark is drawn as one continuous pen stroke: [mask, where it starts, its length] along the pen's path
+    var segs = [[lm[0], 0, 366.3], [lm[1], 343, 297], [lm[2], 617, 336.3], [lm[3], 905, 193.2], [lm[4], 1038, 193.2]];
+    var pen = { d: 18 };
+    var paint = function () {
+      for (var i = 0; i < segs.length; i++) {
+        var f = Math.min(1, Math.max(0, (pen.d - segs[i][1]) / segs[i][2]));
+        segs[i][0].setAttribute('stroke-dashoffset', (1 - f).toFixed(4));
+      }
+      gap.style.opacity = 1 - Math.min(1, Math.max(0, (pen.d - 700) / 260));
+    };
+    var tl = gsap.timeline({ paused: true });
+    tl.to(pen, { d: 1193, duration: 1.5, ease: 'sine.inOut', onUpdate: paint,
+        onComplete: function () { segs.forEach(function (sg) { sg[0].setAttribute('stroke-dashoffset', 0); }); } }, 0.05)
+      .to('.loader-mark', { scale: 1.03, duration: 0.3, ease: 'sine.out' }, 1.5)
+      .to('.loader-mark', { scale: 1, duration: 0.45, ease: 'sine.inOut' }, 1.8)
+      .to(chars, { opacity: 1, duration: 0.5, stagger: 0.07, ease: 'sine.out' }, 1.45)
+      .add(prepSite, 2.35)
       // exit: the logo lifts away and the page shows through
-      .to('.loader-logo', { opacity: 0, y: -16, filter: 'blur(6px)', duration: 0.4, ease: 'power2.in' }, 2.5)
-      .to(loader, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 2.65)
+      .to('.loader-logo', { opacity: 0, y: -14, filter: 'blur(5px)', duration: 0.45, ease: 'sine.in' }, 2.5)
+      .to(loader, { opacity: 0, duration: 0.55, ease: 'sine.inOut' }, 2.65)
       .add(startSite, 2.6)
       .fromTo('.logo-mark', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'expo.out' }, 2.7)
       .fromTo('.logo-word', { opacity: 0, x: -24, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 1, ease: 'expo.out' }, 2.75)
       .fromTo('.hdr-cta', { opacity: 0, filter: 'blur(8px)', scale: 0.92 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1, ease: 'expo.out' }, 2.8)
-      .add(function () { loader.remove(); }, 3.2);
+      .add(function () { loader.remove(); }, 3.25);
+    whenReady(function () { tl.play(); });
   }
   }
   boot();

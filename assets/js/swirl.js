@@ -9,7 +9,13 @@ function supportsWebGL() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
 }
 
-if (canvas && panel && supportsWebGL()) init();
+try {
+  if (canvas && panel && supportsWebGL()) init();
+} finally {
+  // tell the loader the heavy startup work is done
+  window.__allvraGL = true;
+  window.dispatchEvent(new Event('allvra:gl'));
+}
 
 function ribbonGeometry() {
   const T = 2.6 * Math.PI * 2, N = 560, M = 28;
@@ -110,6 +116,8 @@ function init() {
     ty = (e.clientY / window.innerHeight - 0.5);
   }, { passive: true });
 
+  // stay still behind the loading screen; start turning when the page is revealed
+  let started = !document.body.classList.contains('is-loading');
   let visible = true, running = !reduce, last = performance.now(), t = 0;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -122,12 +130,16 @@ function init() {
     const s = 1 + Math.sin(t * 0.5) * 0.02;
     spin.scale.set(s, s, s);
     renderer.render(scene, camera);
-    if (running && visible) raf = requestAnimationFrame(frame);
+    if (running && visible && started) raf = requestAnimationFrame(frame);
     else raf = 0;
   }
-  let raf = requestAnimationFrame(frame);
-  function wake() { if (!raf && running && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  // compile shaders and draw the first frame now, while the screen is still blank
+  renderer.compile(scene, camera);
+  let raf = 0;
+  frame(performance.now());
+  function wake() { if (!raf && running && visible && started && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   new IntersectionObserver((en) => { visible = en[0].isIntersecting; wake(); }).observe(panel);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  window.addEventListener('allvra:start', () => { started = true; wake(); });
   if (reduce) { t = 2; frame(performance.now()); }
 }
