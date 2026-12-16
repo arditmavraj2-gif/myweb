@@ -384,23 +384,23 @@
     var lm = $$('.lm'); // outer left, base, outer right, inner left, inner right
     var tl = gsap.timeline();
     // same order as the brand animation: left side, base, right side, the base opens, the inner mountain, then the name
-    tl.to(lm[0], { attr: { 'stroke-dashoffset': 0 }, duration: 0.4, ease: 'sine.in' }, 0.15)
-      .to(lm[1], { attr: { 'stroke-dashoffset': 0 }, duration: 0.35, ease: 'none' }, 0.55)
-      .to(lm[2], { attr: { 'stroke-dashoffset': 0 }, duration: 0.38, ease: 'sine.out' }, 0.9)
-      .to('.lm-gap', { opacity: 0, duration: 0.35, ease: 'power1.inOut' }, 1.05)
-      .to(lm[3], { attr: { 'stroke-dashoffset': 0 }, duration: 0.37, ease: 'sine.in' }, 1.45)
-      .to(lm[4], { attr: { 'stroke-dashoffset': 0 }, duration: 0.4, ease: 'sine.out' }, 1.78)
-      .to('.loader-mark', { scale: 1.04, duration: 0.23, ease: 'power2.out' }, 2.22)
-      .to('.loader-mark', { scale: 1, duration: 0.35, ease: 'power2.inOut' }, 2.45)
-      .to(chars, { opacity: 1, duration: 0.45, stagger: 0.08, ease: 'power1.inOut' }, 2.35)
+    tl.to(lm[0], { attr: { 'stroke-dashoffset': 0 }, duration: 0.3, ease: 'sine.in' }, 0.1)
+      .to(lm[1], { attr: { 'stroke-dashoffset': 0 }, duration: 0.25, ease: 'none' }, 0.4)
+      .to(lm[2], { attr: { 'stroke-dashoffset': 0 }, duration: 0.28, ease: 'sine.out' }, 0.65)
+      .to('.lm-gap', { opacity: 0, duration: 0.28, ease: 'power1.inOut' }, 0.75)
+      .to(lm[3], { attr: { 'stroke-dashoffset': 0 }, duration: 0.28, ease: 'sine.in' }, 1.0)
+      .to(lm[4], { attr: { 'stroke-dashoffset': 0 }, duration: 0.3, ease: 'sine.out' }, 1.25)
+      .to('.loader-mark', { scale: 1.04, duration: 0.18, ease: 'power2.out' }, 1.58)
+      .to('.loader-mark', { scale: 1, duration: 0.28, ease: 'power2.inOut' }, 1.76)
+      .to(chars, { opacity: 1, duration: 0.35, stagger: 0.06, ease: 'power1.inOut' }, 1.65)
       // exit: the logo lifts away and the page shows through
-      .to('.loader-logo', { opacity: 0, y: -16, filter: 'blur(6px)', duration: 0.45, ease: 'power2.in' }, 3.5)
-      .to(loader, { opacity: 0, duration: 0.55, ease: 'power1.inOut' }, 3.7)
-      .add(startSite, 3.65)
-      .fromTo('.logo-mark', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'expo.out' }, 3.75)
-      .fromTo('.logo-word', { opacity: 0, x: -24, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 1, ease: 'expo.out' }, 3.8)
-      .fromTo('.hdr-cta', { opacity: 0, filter: 'blur(8px)', scale: 0.92 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1, ease: 'expo.out' }, 3.85)
-      .add(function () { loader.remove(); }, 4.3);
+      .to('.loader-logo', { opacity: 0, y: -16, filter: 'blur(6px)', duration: 0.4, ease: 'power2.in' }, 2.5)
+      .to(loader, { opacity: 0, duration: 0.5, ease: 'power1.inOut' }, 2.65)
+      .add(startSite, 2.6)
+      .fromTo('.logo-mark', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'expo.out' }, 2.7)
+      .fromTo('.logo-word', { opacity: 0, x: -24, filter: 'blur(8px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 1, ease: 'expo.out' }, 2.75)
+      .fromTo('.hdr-cta', { opacity: 0, filter: 'blur(8px)', scale: 0.92 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1, ease: 'expo.out' }, 2.8)
+      .add(function () { loader.remove(); }, 3.2);
   }
   }
   boot();
