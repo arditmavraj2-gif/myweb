@@ -290,3 +290,8 @@ p { margin: 0 0 1em; }
 
 /* Homepage on-site intro is a single text block */
 #onsite .onsite-intro { grid-template-columns: 1fr; max-width: 720px; }
+
+/* Photo banner under the AI automation heading (photo: Pexels, free licence) */
+.ai-banner { display: block; margin: 0 0 32px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #e9eaeb; }
+.ai-banner img { display: block; width: 100%; height: auto; }
+@media (max-width: 600px) { .ai-banner { border-radius: 14px; margin-bottom: 24px; } }
