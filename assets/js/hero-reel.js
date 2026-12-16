@@ -9,6 +9,8 @@
   const scenes = [...reel.querySelectorAll('.reel-scene')];
   const titles = [...reel.querySelectorAll('.reel-title')];
   const bars = [...reel.querySelectorAll('.reel-progress i')];
+  const goBtns = [...reel.querySelectorAll('[data-go]')];
+  const pauseBtn = reel.querySelector('.reel-pause');
   const stage = reel.querySelector('.reel-stage');
   const canvas = reel.querySelector('.reel-bg');
   const ctx = canvas.getContext('2d');
@@ -23,7 +25,10 @@
     { glow: 1, speed: 1.3 },
   ];
 
-  let idx = 0, t = 0, playing = true, visible = true, raf = 0, last = 0;
+  // userPaused: the visitor pressed pause (or asked for reduced motion).
+  // held: pointer over the visual or keyboard focus inside the header, which
+  // stops the scene from advancing without freezing it.
+  let idx = 0, t = 0, userPaused = reduced, held = false, visible = true, raf = 0, last = 0;
   let glow = MOOD[0].glow, speed = MOOD[0].speed;
 
   // ---------- Scene switching ----------
@@ -46,6 +51,7 @@
     show(scenes[prev], false); show(titles[prev], false);
     show(scenes[idx], true); show(titles[idx], true);
     bars.forEach((b, i) => { b.style.transform = `scaleX(${i < idx ? 1 : 0})`; });
+    goBtns.forEach((b, i) => { if (i === idx) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
 
   // ---------- Fit the fixed-size scene artwork to the stage ----------
@@ -159,7 +165,7 @@
     if (!visible || document.hidden) return;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
-    if (playing) {
+    if (!userPaused && !held) {
       t += dt;
       bars[idx].style.transform = `scaleX(${Math.min(1, t / DUR[idx]).toFixed(3)})`;
       if (t >= DUR[idx]) go(idx + 1);
@@ -167,14 +173,28 @@
     const m = MOOD[idx];
     glow += (m.glow - glow) * Math.min(1, dt * 1.5);
     speed += (m.speed - speed) * Math.min(1, dt * 1.2);
-    draw(reduced ? 0 : dt);
+    draw(reduced || userPaused ? 0 : dt);
     raf = requestAnimationFrame(frame);
   }
   function setVisible(v) {
     visible = v;
-    reel.classList.toggle('reel--paused', !v || document.hidden);
+    reel.classList.toggle('reel--paused', !v || document.hidden || userPaused);
     if (v && !document.hidden && !raf) { last = 0; raf = requestAnimationFrame(frame); }
   }
+  function setUserPaused(p) {
+    userPaused = p;
+    reel.classList.toggle('is-stopped', p);
+    pauseBtn.setAttribute('aria-label', p ? 'Play animation' : 'Pause animation');
+    setVisible(visible);
+  }
+
+  // ---------- Controls ----------
+  pauseBtn.addEventListener('click', () => setUserPaused(!userPaused));
+  goBtns.forEach((b, i) => b.addEventListener('click', () => { if (i !== idx) go(i); }));
+  stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
+  stage.addEventListener('pointerleave', () => { held = false; });
+  reel.addEventListener('focusin', () => { held = true; });
+  reel.addEventListener('focusout', (e) => { if (!reel.contains(e.relatedTarget)) held = false; });
 
   resize();
   bars[0].style.transform = 'scaleX(0)';
@@ -186,7 +206,8 @@
   const onResize = () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => { resize(); if (!raf) draw(0); }); };
   if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(reel);
   else window.addEventListener('resize', onResize);
+  setUserPaused(userPaused);
   setVisible(true);
 
-  window.__reel = { go, state: () => ({ idx, t, visible }) };
+  window.__reel = { go, state: () => ({ idx, t, visible, userPaused, held }) };
 })();

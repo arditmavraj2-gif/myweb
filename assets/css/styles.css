@@ -273,3 +273,11 @@ p { margin: 0 0 1em; }
 .ai-banner { display: block; margin: 0 0 32px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #e9eaeb; }
 .ai-banner img { display: block; width: 100%; height: auto; }
 @media (max-width: 600px) { .ai-banner { border-radius: 14px; margin-bottom: 24px; } }
+
+/* Accessibility: visible skip link, keyboard focus rings, sticky-header offset */
+html { scroll-padding-top: 96px; }
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--brand); color: #fff; font-weight: 600; transition: top .15s; }
+.skip-link:focus { top: 12px; text-decoration: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+a, button { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

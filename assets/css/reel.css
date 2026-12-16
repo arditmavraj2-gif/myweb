@@ -48,9 +48,18 @@
 .reel-sub { max-width: 440px; margin: 26px 0 0; color: rgba(var(--w),.68); font-size: 1.04rem; line-height: 1.6; }
 .reel-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 22px 28px; margin-top: 34px; }
 .reel .hero-cta { box-shadow: 0 10px 30px rgba(var(--o),.28); }
-.reel-progress { display: flex; gap: 6px; }
-.reel-progress span { width: 22px; height: 3px; border-radius: 2px; background: rgba(var(--w),.16); overflow: hidden; }
-.reel-progress i { display: block; height: 100%; background: var(--o-hex); transform-origin: left; transform: scaleX(0); }
+.reel-controls { display: flex; align-items: center; gap: 10px; }
+.reel-pause { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid rgba(var(--w),.22); background: rgba(var(--w),.04); color: rgba(var(--w),.9); display: grid; place-items: center; cursor: pointer; touch-action: manipulation; transition: border-color .2s, background-color .2s; }
+.reel-pause:hover { border-color: rgba(var(--o),.8); background: rgba(var(--o),.1); }
+.reel-pause svg { width: 16px; height: 16px; fill: currentColor; }
+.reel-pause .i-play, .reel.is-stopped .reel-pause .i-pause { display: none; }
+.reel.is-stopped .reel-pause .i-play { display: block; }
+.reel-progress { display: flex; }
+.reel-progress button { width: 30px; height: 40px; padding: 0 4px; border: 0; background: none; cursor: pointer; display: grid; align-items: center; touch-action: manipulation; }
+.reel-progress button::before { content: ""; grid-area: 1 / 1; height: 3px; border-radius: 2px; background: rgba(var(--w),.18); transition: background-color .2s; }
+.reel-progress button:hover::before { background: rgba(var(--w),.4); }
+.reel-progress i { grid-area: 1 / 1; display: block; height: 3px; border-radius: 2px; background: var(--o-hex); transform-origin: left; transform: scaleX(0); }
+.reel :focus-visible { outline: 2px solid #ffc58f; outline-offset: 3px; border-radius: 8px; }
 
 /* ---------- Stage + scene transitions ---------- */
 .reel-stage { position: relative; height: clamp(440px, 62vh, 600px); perspective: 1400px; perspective-origin: 50% 45%; }
@@ -307,8 +316,8 @@
   .reel-stage { height: clamp(300px, 78vw, 480px); margin: 18px -16px 0; order: 2; }
   .reel-copy { display: contents; }
   .reel-titles { order: 1; }
-  .reel-sub { order: 3; margin-top: 18px; font-size: .98rem; }
-  .reel-foot { order: 4; margin-top: 24px; }
+  .reel-sub { order: 3; margin-top: 18px; font-size: 1rem; }
+  .reel-foot { order: 4; margin-top: 24px; gap: 16px 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

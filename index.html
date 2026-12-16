@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f0a35e'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>">
 </head>
 <body>
-<a class="sr-only" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="header">
   <div class="container nav">
     <a href="index.html" class="logo"><span class="logo-mark">A</span>Allvra Business Solutions</a>
@@ -66,7 +66,10 @@
       <p class="reel-sub">Websites, apps, marketing, software and AI automations, built and run by one team.</p>
       <div class="reel-foot">
         <a href="contact.html" class="hero-cta">Get in touch <span class="hero-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-        <div class="reel-progress" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+        <div class="reel-controls" role="group" aria-label="Header animation">
+          <button type="button" class="reel-pause" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          <div class="reel-progress"><button type="button" data-go="0" aria-label="Show Digital businesses" aria-current="true"><i></i></button><button type="button" data-go="1" aria-label="Show Websites"><i></i></button><button type="button" data-go="2" aria-label="Show Apps"><i></i></button><button type="button" data-go="3" aria-label="Show Marketing"><i></i></button><button type="button" data-go="4" aria-label="Show Software"><i></i></button><button type="button" data-go="5" aria-label="Show AI automations"><i></i></button><button type="button" data-go="6" aria-label="Show Design, develop, grow"><i></i></button></div>
+        </div>
       </div>
     </div>
 
