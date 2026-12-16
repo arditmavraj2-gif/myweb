@@ -3,7 +3,7 @@
 A static one-page site. Serve the folder with any static server (for example `python3 -m http.server`) and open `index.html`.
 
 ## Sections
-1. **Loader**: white sphere with the brand name and a 0–100% counter, which then expands into the page.
+1. **Loader**: the Allvra mark draws itself (left side, base, right side, then the inner mountain), the name fades in letter by letter, and the page shows through.
 2. **Hero**: notched panel with a live Three.js swirl (`assets/js/swirl.js`), a side rail, pill navigation, the headline, the "Explore Your Data" widget and the "Increased Revenue" card (01/02/03 switch the stat).
 3. **Advantage**: the heading stays at the top while three cards slide up and stack (pinned on desktop, sticky on phones).
 4. **Our Cases**: the section pins; scrolling folds the gallery out into a strip of every case and back. "All Works" jumps to that strip.

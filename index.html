@@ -44,12 +44,29 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Loader -->
+<!-- Loader: the logo draws itself, then the name fades in -->
 <div class="loader" aria-hidden="true">
-  <div class="loader-sphere">
+  <div class="loader-logo">
+    <svg class="loader-mark" viewBox="0 0 317 305">
+      <defs>
+        <mask id="lm-ol"><path class="lm" pathLength="1" stroke-dashoffset="1" d="M178.7-10 9.8 315"/></mask>
+        <mask id="lm-b"><path class="lm" pathLength="1" stroke-dashoffset="1" d="M25 291.7H322"/></mask>
+        <mask id="lm-or"><path class="lm" pathLength="1" stroke-dashoffset="1" d="M293.4 288.4 138.3-10"/></mask>
+        <mask id="lm-il"><path class="lm lm--in" pathLength="1" stroke-dashoffset="1" d="M80 315 105.8 254 137 214 158.5 173 172.4 146.4"/></mask>
+        <mask id="lm-ir"><path class="lm lm--in" pathLength="1" stroke-dashoffset="1" d="M144.6 146.4 158.5 173 180 214 211.2 254 237 315"/></mask>
+      </defs>
+      <path mask="url(#lm-ol)" d="M158.5 0 159.2 1.35V58.35L158.5 57 30 305H0z"/>
+      <g mask="url(#lm-b)">
+        <path d="M13.8 278.4H107.8L94.5 305H0z"/>
+        <path class="lm-gap" d="M106.8 278.4H210.2L223.5 305H93.5z"/>
+        <path d="M303.2 278.4H209.2L222.5 305H317z"/>
+      </g>
+      <path mask="url(#lm-or)" d="M158.5 0 317 305h-30L158.5 57z"/>
+      <path mask="url(#lm-il)" d="M158.5 145 159.2 146.33V202.34L158.5 201 125.5 264 120 254 94.5 305h-29l51-100 5.8 9z"/>
+      <path mask="url(#lm-ir)" d="M158.5 145 194.7 214l5.8-9 51 100h-29L197 254l-5.5 10-33-63z"/>
+    </svg>
     <span class="loader-word"><span>A</span><span>l</span><span>l</span><span>v</span><span>r</span><span>a</span></span>
   </div>
-  <div class="loader-pct"><span class="loader-num">0</span>%</div>
 </div>
 
 <!-- Fixed header -->
