@@ -1,26 +1,25 @@
-# Allvra Business Solutions — MSP Website
+# Allvra Business Solutions — Website
 
-A static, dependency-free website for a Managed Service Provider (MSP).
-Open `index.html` in a browser to preview.
+A static one-page site. Serve the folder with any static server (for example `python3 -m http.server`) and open `index.html`.
 
-## Pages
-- `index.html` — Home (hero, services, stats, process, industries, case studies, CTA)
-- `services.html` — Service details, pricing tiers, FAQ
-- `about.html` — Mission, values, leadership, careers
-- `contact.html` — Assessment request form + contact details
+## Sections
+1. **Loader**: white sphere with the brand name and a 0–100% counter, which then expands into the page.
+2. **Hero**: notched panel with a live Three.js swirl (`assets/js/swirl.js`), a side rail, pill navigation, the headline, the "Explore Your Data" widget and the "Increased Revenue" card (01/02/03 switch the stat).
+3. **Advantage**: the heading stays at the top while three cards slide up and stack (pinned on desktop, sticky on phones).
+4. **Our Cases**: the section pins; scrolling folds the gallery out into a strip of every case and back. "All Works" jumps to that strip.
+5. **Contact**: "Let's Get In Touch" band.
 
-## Customize
-- **Brand name / logo**: search & replace `Allvra Business Solutions` and the `A` logo mark.
-- **Colors**: edit the variables at the top of `assets/css/styles.css` (`--brand`, `--accent`, `--navy-*`).
-- **Phone / email / address**: replace the placeholder `(555)` numbers and `example.com` emails.
-- **Contact form**: set `action="https://formspree.io/f/XXXX" method="POST"` on `#contact-form` (or any form backend).
-- **Stats, testimonials, case studies, team, pricing**: placeholders — replace with real data.
+## Files
+- `assets/css/site.css`: all styles. Sizes are in `rem`, and 1rem = 10px on a 1440px-wide screen (it scales with the window on desktop).
+- `assets/js/site.js`: loader, intro, scroll animations (GSAP + ScrollTrigger + Flip) and smooth scrolling (Lenis).
+- `assets/js/swirl.js`: hero 3D background.
+- `assets/img/`: 3D renders made for this site, plus free Pexels portraits (`face-*.webp`).
+- `assets/vendor/`: GSAP 3.12.7, Lenis 1.1.20, Three.js r160.
 
-## Deploy
-Any static host works: Vercel, Netlify, Cloudflare Pages, or GitHub Pages.
+## Placeholders to replace
+- Phone `+1 555 555 0123` and email `hello@example.com` (contact band).
+- Stats and claims: 20% / 35% / 48%, "Revenue boost of 30%", 30%, 78%, "Since 2015".
+- Case study names in the gallery.
 
-## AI Automation section
-
-The homepage `#automation` section is a live workflow engine (`assets/js/aiflow.js` + `assets/css/aiflow.css`).
-Workflows are defined in `assets/js/aiflow-workflows.js` — append an object there to add a new pipeline
-(steps with `kind: 'ai'` render as glowing orange AI processors). All time figures are illustrative.
+## Accessibility
+Reduced-motion users get no loader, no smooth scrolling and a static card list. The page also works without JavaScript.
