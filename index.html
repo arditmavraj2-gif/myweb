@@ -36,6 +36,9 @@
     <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M6.5 4.5v15M12 4.5v15M17.5 4.5v15"/><circle cx="6.5" cy="9" r="1.7"/><circle cx="12" cy="15" r="1.7"/><circle cx="17.5" cy="8" r="1.7"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.3"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6M15 14.6c2.6-.2 4.6 1.2 5.4 4"/></symbol>
     <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="10" cy="7.5" rx="5.8" ry="2.4"/><path d="M4.2 7.5v3.8c0 1.3 2.6 2.4 5.8 2.4s5.8-1.1 5.8-2.4V7.5"/><path d="M8 16c.7.9 2.9 1.6 5.4 1.6 3.2 0 5.8-1.1 5.8-2.4v-3.8c0-.9-1.2-1.7-3-2.1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.6 5.3 6.2v5.3c0 4.1 2.8 7.4 6.7 8.9 3.9-1.5 6.7-4.8 6.7-8.9V6.2z"/><path d="M9.2 12.1l1.9 1.9 3.7-3.7"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4.8 14.5V12a7.2 7.2 0 0 1 14.4 0v2.5"/><rect x="4" y="13" width="3.6" height="5.6" rx="1.5"/><rect x="16.4" y="13" width="3.6" height="5.6" rx="1.5"/><path d="M18.2 18.6c0 1.3-1.5 2-3.7 2h-1.8"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.6 18.6h9.6a3.8 3.8 0 0 0 .7-7.5 5.7 5.7 0 0 0-10.9-1.3 4.4 4.4 0 0 0 .6 8.8z"/><path d="M12 16.3v-5M9.8 13.4 12 11.2l2.2 2.2"/></symbol>
     <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/><path d="M12 8.5a3.5 3.5 0 1 0 3.5 3.5H12z"/></symbol>
     <symbol id="logo" viewBox="0 0 317 305"><path d="M158.5 0 317 305h-30L158.5 57 30 305H0z"/><path d="M158.5 145 122.3 214l-5.8-9-51 100h29L120 254l5.5 10 33-63 33 63 5.5-10 25.5 51h29l-51-100-5.8 9z"/></symbol>
   </defs>
@@ -162,21 +165,24 @@
 
         <article class="card card--grey" data-card="1">
           <div class="card-txt">
-            <span class="tag">Problem-Solving Expertise</span>
-            <h3>Empowering Excellence <br>through Expertise</h3>
-            <p>Allvra specializes in unraveling complex challenges <br>and providing innovative solutions tailored to your needs.</p>
+            <span class="tag">Managed IT &amp; Security</span>
+            <h3>Protected, Monitored, <br>Always On</h3>
+            <p>Allvra keeps your computers running and your data safe with unlimited helpdesk support, 24/7 monitoring and security built for small businesses.</p>
           </div>
           <div class="card-media">
-            <img src="assets/img/home.webp" alt="Grey smart speaker, puck and tablet, 3D render" width="1000" height="917" loading="lazy">
-            <div class="w-ring" data-count="30">
-              <span class="w-ring-ico" aria-hidden="true"><svg><use href="#i-sliders"/></svg><svg><use href="#i-users"/></svg><svg><use href="#i-coins"/></svg></span>
-              <span class="w-ring-c">
-                <svg class="w-ring-svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46" pathLength="100"/></svg>
-                <b><span data-num>0</span>%</b>
-                <small>reduction<br>in operational<br>issues</small>
+            <video class="card-video" autoplay muted loop playsinline disablepictureinpicture preload="auto" poster="assets/img/tech-reel-poster.webp" width="720" height="720" aria-label="A server rack, a monitoring dashboard and a live network map">
+              <source src="assets/video/tech-reel.mp4" type="video/mp4">
+            </video>
+            <script>(function(v){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.preload='none';v.pause();}})(document.currentScript.previousElementSibling);</script>
+            <div class="w-ring w-ring--inf" data-count="999" data-inf role="img" aria-label="Unlimited support tickets, one flat price">
+              <span class="w-ring-ico" aria-hidden="true"><svg><use href="#i-shield"/></svg><svg><use href="#i-headset"/></svg><svg><use href="#i-cloud"/></svg></span>
+              <span class="w-ring-c" aria-hidden="true">
+                <svg class="w-ring-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46" pathLength="100"/></svg>
+                <b class="w-ring-n"><span class="ring-num">0</span><span class="ring-inf">&infin;</span></b>
+                <small>support tickets,<br>one flat<br>price</small>
               </span>
             </div>
-            <div class="w-team"><span>Team of Experts</span><span class="faces"><img src="assets/img/face-220453.webp" alt="" width="64" height="64"><img src="assets/img/face-1239291.webp" alt="" width="64" height="64"><img src="assets/img/face-2379004.webp" alt="" width="64" height="64"><img src="assets/img/face-733872.webp" alt="" width="64" height="64"></span></div>
+            <div class="w-team"><span>Local support, real people</span></div>
           </div>
         </article>
 

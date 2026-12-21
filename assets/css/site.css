@@ -170,10 +170,14 @@ html.lenis, html.lenis body { height: auto; }
 .w-ring-svg .arc { stroke: var(--ink); stroke-width: 2.4; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 70); }
 .w-ring-c b { position: relative; font-weight: 400; font-size: 2.6rem; font-variant-numeric: tabular-nums; }
 .w-ring-c small { position: relative; font-size: .95rem; line-height: 1.05rem; color: #333; margin-top: .3rem; }
-.w-team { position: absolute; right: 1.6rem; bottom: 1.4rem; display: flex; align-items: center; gap: 1rem; height: 4.2rem; padding: 0 .5rem 0 1.6rem; border-radius: 2.1rem; background: rgba(255,255,255,.92); font-size: 1.4rem; }
-.faces { display: flex; }
-.faces img { width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 2px solid #fff; object-fit: cover; }
-.faces img + img { margin-left: -1rem; }
+.w-team { position: absolute; right: 1.6rem; bottom: 1.4rem; display: flex; align-items: center; gap: 1rem; height: 4.2rem; padding: 0 1.8rem; border-radius: 2.1rem; background: rgba(255,255,255,.92); font-size: 1.4rem; white-space: nowrap; }
+/* unlimited-tickets badge: the ring runs the full circle and the counter gives way to an infinity sign */
+.w-ring--inf .arc { stroke-dashoffset: calc(100 - var(--p, 0) * 100); }
+.w-ring-n { display: grid; place-items: center; line-height: 1; height: 3.4rem; }
+.w-ring-n > span { grid-area: 1 / 1; }
+.ring-inf { font-size: 4.6rem; line-height: 1; opacity: 0; transform: scale(.5); }
+.w-ring.is-inf .ring-num { opacity: 0; }
+.w-ring.is-inf .ring-inf { opacity: 1; transform: none; }
 
 .w-dark { position: absolute; left: -12.8rem; top: 6.4rem; width: 22rem; height: 16.4rem; border-radius: 2.6rem; background: #141214; color: #fff; padding: 2rem 2rem 2.2rem; display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; column-gap: 1.6rem; align-items: end; }
 .w-dark-dots { position: absolute; right: 2.8rem; top: -2.8rem; color: var(--ink); font-size: 2rem; letter-spacing: .1rem; line-height: 1; }
@@ -271,6 +275,9 @@ html.lenis, html.lenis body { height: auto; }
   .w-boost .dot-ico { width: 3.2rem; height: 3.2rem; flex: none; }
   .w-ring { left: 1.2rem; top: 1.2rem; }
   .w-ring-ico { display: none; }
+  .w-ring-c { width: 12rem; height: 12rem; }
+  .w-ring--inf .w-ring-n { height: 3rem; }
+  .w-team { right: 1.2rem; bottom: 1.2rem; height: 3.8rem; padding: 0 1.5rem; font-size: 1.3rem; }
   .w-dark { left: 1.2rem; top: 1.2rem; transform: scale(.82); transform-origin: top left; }
   .w-dark-dots { display: none; }
 

@@ -179,6 +179,7 @@
     if (card.dataset.shown) return;
     card.dataset.shown = '1';
     var c = cardParts(card), target = +c.w.dataset.count, o = { p: 0 };
+    if (c.w.hasAttribute('data-inf')) { c.w.dataset.revealed = '1'; c.w.dispatchEvent(new Event('ring:reveal')); }
     var t = gsap.timeline({ defaults: { ease: 'expo.out' } });
     t.to(c.tag, { opacity: 1, filter: 'blur(0px)', duration: 0.9 }, 0)
       .to(c.h3, { opacity: 1, filter: 'blur(0px)', duration: 1.5, ease: 'power2.out' }, 0.05)
@@ -186,14 +187,47 @@
       .fromTo(c.img, { scale: 1.1 }, { scale: 1, duration: 1.8, ease: 'power3.out' }, 0)
       .to(c.w, { opacity: 1, rotate: 0, scale: 1, x: 0, duration: 1.4, ease: 'back.out(1.3)' }, 0.15)
       .to(c.extra, { opacity: 1, y: 0, rotate: 0, duration: 1.2, stagger: 0.1 }, 0.4)
-      .to(o, {
+      .to(c.w.hasAttribute('data-inf') ? {} : o, { // the unlimited badge runs its own counter (initInfRing)
         p: 1, duration: 2.4, ease: 'power2.out',
         onUpdate: function () {
+          if (c.w.hasAttribute('data-inf')) return;
           if (c.num) c.num.textContent = Math.round(o.p * target);
           c.w.style.setProperty('--p', o.p.toFixed(3));
           c.moons.forEach(function (m, k) { m.style.setProperty('--m', Math.max(0, Math.min(1, o.p * 4 - k)).toFixed(3)); });
         }
       }, 0.2);
+  }
+
+  /* ---------- Unlimited-tickets badge: 0 → 999 while the ring closes, then ∞ ---------- */
+  function initInfRing() {
+    var w = $('.w-ring[data-inf]');
+    if (!w) return;
+    var num = $('.ring-num', w), inf = $('.ring-inf', w);
+    function finish() { w.style.setProperty('--p', 1); w.classList.add('is-inf'); }
+    if (reduce || !('IntersectionObserver' in window)) { finish(); return; }
+    var seen = false, started = false;
+    function go() { // runs once the badge is in view and its card has revealed
+      if (started || !seen || !w.dataset.revealed) return;
+      started = true;
+      var o = { p: 0 };
+      gsap.timeline({ delay: 0.45 })
+        .to(o, {
+          p: 1, duration: 1.75, ease: 'power1.inOut',
+          onUpdate: function () {
+            w.style.setProperty('--p', o.p.toFixed(4));
+            num.textContent = Math.min(999, Math.round(Math.pow(1000, o.p) - 1)); // speeds up: 0 → 10 → 50 → 100 → 500 → 999
+          }
+        })
+        .to(num, { opacity: 0, scale: 0.7, duration: 0.18, ease: 'power2.in' })
+        .fromTo(inf, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)', onComplete: function () { w.classList.add('is-inf'); gsap.set([num, inf], { clearProps: 'all' }); } }, '-=0.05');
+    }
+    w.addEventListener('ring:reveal', go);
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      seen = true; go();
+    }, { threshold: 0.6 });
+    io.observe($('.w-ring-c', w));
   }
 
   /* ---------- Scroll-driven sections ---------- */
@@ -267,6 +301,7 @@
       gsap.from('.contact-call', { scale: 0.4, opacity: 0, rotate: -40, duration: 1.2, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.contact-band', start: 'top 85%', once: true } });
     }
 
+    initInfRing();
     initWorks();
     ST.refresh();
   }
