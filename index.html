@@ -39,6 +39,9 @@
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.6 5.3 6.2v5.3c0 4.1 2.8 7.4 6.7 8.9 3.9-1.5 6.7-4.8 6.7-8.9V6.2z"/><path d="M9.2 12.1l1.9 1.9 3.7-3.7"/></symbol>
     <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4.8 14.5V12a7.2 7.2 0 0 1 14.4 0v2.5"/><rect x="4" y="13" width="3.6" height="5.6" rx="1.5"/><rect x="16.4" y="13" width="3.6" height="5.6" rx="1.5"/><path d="M18.2 18.6c0 1.3-1.5 2-3.7 2h-1.8"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.6 18.6h9.6a3.8 3.8 0 0 0 .7-7.5 5.7 5.7 0 0 0-10.9-1.3 4.4 4.4 0 0 0 .6 8.8z"/><path d="M12 16.3v-5M9.8 13.4 12 11.2l2.2 2.2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.4 9.6a12.2 12.2 0 0 1 17.2 0M6.4 12.7a7.9 7.9 0 0 1 11.2 0M9.3 15.8a3.8 3.8 0 0 1 5.4 0"/><path d="M12 19.2v.1"/></symbol>
+    <symbol id="i-cctv" viewBox="0 0 24 24"><path d="M4 7.9 16.9 4.7l1.5 5.8-12.9 3.2z"/><path d="M18.4 10.5l2.3-.6M11 12.1l.9 3.4H6.3M4 13.4v5.6"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5.5 20.5V4.6a1 1 0 0 1 1-1h7.2a1 1 0 0 1 1 1v15.9M3.5 20.5h17"/><path d="M11.7 12.2v.1"/><rect x="17" y="9.2" width="3" height="4.6" rx=".8"/><path d="M18.5 11.9v.1"/></symbol>
     <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/><path d="M12 8.5a3.5 3.5 0 1 0 3.5 3.5H12z"/></symbol>
     <symbol id="logo" viewBox="0 0 317 305"><path d="M158.5 0 317 305h-30L158.5 57 30 305H0z"/><path d="M158.5 145 122.3 214l-5.8-9-51 100h29L120 254l5.5 10 33-63 33 63 5.5-10 25.5 51h29l-51-100-5.8 9z"/></symbol>
   </defs>
@@ -188,19 +191,21 @@
 
         <article class="card card--lime" data-card="2">
           <div class="card-txt">
-            <span class="tag">Innovation Leadership</span>
-            <h3>Shaping Tomorrow <br>through Innovation Today</h3>
-            <p>With a commitment to innovation, Allvra leads the way <br>in developing creative approaches to problems.</p>
+            <span class="tag">Networks &amp; Security Systems</span>
+            <h3>Built Right <br>From the Ground Up</h3>
+            <p>From Wi-Fi and network cabling to security cameras <br>and key-card door access, Allvra designs, installs and supports the systems your office runs on.</p>
           </div>
           <div class="card-media">
-            <img src="assets/img/slabs.webp" alt="Yellow and cream rounded shapes, 3D render" width="900" height="990" loading="lazy">
-            <div class="w-dark" data-count="78">
-              <span class="w-dark-dots" aria-hidden="true">•••</span>
-              <span class="moons" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <b><span data-num>0</span>%</b>
-              <small>Higher rate of<br>new product<br>development</small>
+            <video class="card-video" autoplay muted loop playsinline disablepictureinpicture preload="auto" poster="assets/img/infrastructure-reel-poster.webp" width="720" height="720" aria-label="Network cabling in a server rack, a technician patching cables, and a row of servers">
+              <source src="assets/video/infrastructure-reel.mp4" type="video/mp4">
+            </video>
+            <script>(function(v){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.preload='none';v.pause();}})(document.currentScript.previousElementSibling);</script>
+            <div class="w-dark" data-count="1">
+              <span class="moons moons--ico" aria-hidden="true"><i><svg><use href="#i-wifi"/></svg></i><i><svg><use href="#i-cctv"/></svg></i><i><svg><use href="#i-door"/></svg></i></span>
+              <b>1 call</b>
+              <small>for Wi-Fi,<br>cameras and<br>door access</small>
             </div>
-            <span class="media-tools" aria-hidden="true"><i><svg><use href="#i-help"/></svg></i><i class="on"><svg><use href="#i-user"/></svg></i></span>
+            <span class="media-tools"><a href="#contact" aria-label="Questions"><svg aria-hidden="true"><use href="#i-help"/></svg></a><a class="on" href="#contact" aria-label="Contact us"><svg aria-hidden="true"><use href="#i-user"/></svg></a></span>
           </div>
         </article>
       </div>
