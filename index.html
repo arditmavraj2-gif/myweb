@@ -123,12 +123,15 @@
       </div>
 
       <div class="rev" data-rev>
-        <div class="rev-top"><span class="rev-label">Increased<br>Revenue</span><svg aria-hidden="true"><use href="#i-cycle"/></svg></div>
-        <div class="rev-num"><span data-rev-num>14</span>%</div>
-        <div class="rev-pager" role="group" aria-label="Results">
-          <button type="button" data-i="0" aria-pressed="false">01</button>
-          <button type="button" data-i="1" aria-pressed="true" class="is-on">02</button>
-          <button type="button" data-i="2" aria-pressed="false">03</button>
+        <div class="rev-top"><span class="rev-label">IT Support</span><svg aria-hidden="true"><use href="#i-cycle"/></svg></div>
+        <div class="rev-body" id="rev-panel" role="tabpanel" aria-labelledby="rev-tab-0" aria-live="polite">
+          <div class="rev-num"><span data-rev-num>Unlimited</span></div>
+          <p class="rev-sub">helpdesk tickets, one flat price</p>
+        </div>
+        <div class="rev-pager" role="tablist" aria-label="Our services">
+          <button type="button" role="tab" id="rev-tab-0" data-i="0" aria-selected="true" aria-controls="rev-panel" aria-label="IT Support" class="is-on">01</button>
+          <button type="button" role="tab" id="rev-tab-1" data-i="1" aria-selected="false" aria-controls="rev-panel" aria-label="Cybersecurity" tabindex="-1">02</button>
+          <button type="button" role="tab" id="rev-tab-2" data-i="2" aria-selected="false" aria-controls="rev-panel" aria-label="AI Automations" tabindex="-1">03</button>
         </div>
       </div>
     </div>
@@ -162,7 +165,7 @@
             <div class="w-sales" data-count="0">
               <b>24/7</b>
               <span class="w-sales-bars" aria-hidden="true"><i style="--h:.12"></i><i style="--h:.3"></i><i style="--h:.5"></i><i style="--h:.72"></i><i style="--h:.95"></i></span>
-              <small>customer questions<br>answered</small>
+              <small>customer questions <br>answered</small>
             </div>
             <div class="w-boost"><span class="dot-ico"><svg aria-hidden="true"><use href="#i-trend"/></svg></span>Leads captured while you sleep<i aria-hidden="true"></i></div>
           </div>
@@ -205,7 +208,7 @@
             <div class="w-dark" data-count="1">
               <span class="moons moons--ico" aria-hidden="true"><i><svg><use href="#i-wifi"/></svg></i><i><svg><use href="#i-cctv"/></svg></i><i><svg><use href="#i-door"/></svg></i></span>
               <b>Clean</b>
-              <small>installs,<br>labeled and<br>documented</small>
+              <small>installs, <br>labeled and <br>documented</small>
             </div>
             <span class="media-tools"><a href="#contact" aria-label="Questions"><svg aria-hidden="true"><use href="#i-help"/></svg></a><a class="on" href="#contact" aria-label="Contact us"><svg aria-hidden="true"><use href="#i-user"/></svg></a></span>
           </div>

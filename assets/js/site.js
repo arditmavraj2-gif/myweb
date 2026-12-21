@@ -64,32 +64,57 @@
   shapePanel();
   window.addEventListener('resize', shapePanel);
 
-  /* ---------- Counter helper ---------- */
-  function count(el, from, to, dur, ease) {
-    var o = { v: from };
-    return gsap.to(o, { v: to, duration: dur, ease: ease || 'power2.out', onUpdate: function () { el.textContent = Math.round(o.v); } });
-  }
-
-  /* ---------- Revenue card pager ---------- */
+  /* ---------- Service card: 01 / 02 / 03 tabs, auto-rotating every 4s ---------- */
   var REV = [
-    { label: 'Cost<br>Reduction', v: 35 },
-    { label: 'Increased<br>Revenue', v: 20 },
-    { label: 'Faster<br>Delivery', v: 48 }
+    { label: 'IT Support', big: 'Unlimited', sub: 'helpdesk tickets, one flat price' },
+    { label: 'Cybersecurity', big: '24/7', sub: 'monitoring and protection' },
+    { label: 'AI Automations', big: 'Hours', sub: 'saved every week' }
   ];
-  var revNum = $('[data-rev-num]'), revLabel = $('.rev-label'), revIdx = 1;
-  $$('.rev-pager button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var i = +b.dataset.i;
-      if (i === revIdx) return;
-      revIdx = i;
-      $$('.rev-pager button').forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
-      gsap.timeline()
-        .to(revLabel, { opacity: 0, filter: 'blur(4px)', duration: 0.25 })
-        .add(function () { revLabel.innerHTML = REV[i].label; })
-        .to(revLabel, { opacity: 1, filter: 'blur(0px)', duration: 0.4 });
-      count(revNum, +revNum.textContent, REV[i].v, 1.1);
+  var revCard = $('[data-rev]'), revNum = $('[data-rev-num]'), revLabel = $('.rev-label'), revSub = $('.rev-sub');
+  var revBody = $('.rev-body'), revTabs = $$('.rev-pager button'), revIdx = 0, revTimer = 0, revHold = false;
+  function fitRev() { // shrink the big word only if it would overflow the card
+    revNum.style.fontSize = '';
+    var box = revNum.parentNode.clientWidth, w = revNum.scrollWidth;
+    if (w > box) revNum.style.fontSize = (parseFloat(getComputedStyle(revNum).fontSize) * box / w * 0.98).toFixed(1) + 'px';
+  }
+  function showRev(i, focus) {
+    if (i === revIdx) return;
+    revIdx = i;
+    revTabs.forEach(function (x, k) {
+      var on = k === i;
+      x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+    });
+    if (focus) revTabs[i].focus();
+    revBody.setAttribute('aria-labelledby', revTabs[i].id);
+    var parts = [revLabel, revNum.parentNode, revSub];
+    function swap() { revLabel.textContent = REV[i].label; revNum.textContent = REV[i].big; revSub.textContent = REV[i].sub; fitRev(); }
+    if (reduce) { swap(); return; }
+    gsap.timeline()
+      .to(parts, { opacity: 0, filter: 'blur(4px)', duration: 0.25, stagger: 0.03 })
+      .add(swap)
+      .to(parts, { opacity: 1, filter: 'blur(0px)', duration: 0.4, stagger: 0.04, clearProps: 'filter' });
+  }
+  function revRestart() {
+    clearInterval(revTimer);
+    if (reduce) return; // no auto-rotation with reduced motion
+    revTimer = setInterval(function () { if (!revHold && !document.hidden) showRev((revIdx + 1) % REV.length); }, 4000);
+  }
+  revTabs.forEach(function (b, k) {
+    b.addEventListener('click', function () { showRev(k); revRestart(); });
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); showRev((revIdx + d + REV.length) % REV.length, true); revRestart();
     });
   });
+  // pause while the visitor is pointing at or tabbing through the card
+  revCard.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') revHold = true; });
+  revCard.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') revHold = false; });
+  revCard.addEventListener('focusin', function () { revHold = true; });
+  revCard.addEventListener('focusout', function () { revHold = false; });
+  window.addEventListener('resize', fitRev);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRev);
+  fitRev();
 
   /* ---------- Initial states ---------- */
   var heroBits = {
@@ -141,7 +166,7 @@
 
   /* ---------- Hero intro ---------- */
   function heroIntro() {
-    if (reduce) { revNum.textContent = REV[1].v; return; }
+    if (reduce) { revRestart(); return; }
     var h = heroBits;
     var t = gsap.timeline({ defaults: { ease: 'expo.out' } });
     t.to(panel, { opacity: 1, duration: 0.8, ease: 'power1.out' }, 0)
@@ -154,7 +179,7 @@
       .fromTo(h.btns, { filter: 'blur(8px)', scale: 0.94 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1, stagger: 0.08 }, 0.25)
       .to(h.lines, { yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.3)
       .to(h.rev, { opacity: 1, y: 0, duration: 1.2 }, 0.65)
-      .add(count(revNum, 14, REV[1].v, 2.2), 0.9);
+      .add(revRestart, 1.2);
   }
 
   /* ---------- Card reveals ---------- */
@@ -431,7 +456,6 @@
   if (reduce) {
     loader.remove();
     gsap.set('.logo-mark, .logo-word, .hdr-cta', { opacity: 1 });
-    revNum.textContent = REV[1].v;
     startSite();
   } else {
     var chars = $$('.loader-word span');

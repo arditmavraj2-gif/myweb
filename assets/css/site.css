@@ -111,7 +111,10 @@ html.lenis, html.lenis body { height: auto; }
 .rev-top { display: flex; justify-content: space-between; align-items: flex-start; }
 .rev-label { font-size: 1.7rem; line-height: 1.8rem; }
 .rev-top svg { font-size: 2.4rem; color: #fff; }
-.rev-num { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 5rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.rev-body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.rev-num { width: 100%; display: flex; justify-content: center; font-size: 5rem; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+.rev-num span { display: inline-block; }
+.rev-sub { margin: .6rem 0 0; max-width: 16rem; font-size: 1.3rem; line-height: 1.6rem; color: rgba(255,255,255,.78); }
 .rev-pager { display: flex; }
 .rev-pager button { width: 6rem; height: 6rem; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.85); color: #fff; font-size: 1.5rem; display: grid; place-items: center; transition: background-color .35s var(--ease), color .35s var(--ease); }
 .rev-pager button + button { margin-left: -.1rem; }
@@ -253,9 +256,10 @@ html.lenis, html.lenis body { height: auto; }
   .hero-copy { order: 3; margin-top: auto; padding-top: 4rem; }
   .hero-title { font-size: clamp(3.8rem, 10vw, 6.4rem); line-height: 1.04; }
   .hero-btns { gap: 1.2rem; }
-  .rev { order: 5; margin-top: 1.2rem; width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; border-radius: 2.4rem; }
-  .rev-top { flex: 1 1 auto; gap: 1.2rem; justify-content: flex-start; }
-  .rev-num { flex: none; font-size: 4.4rem; }
+  .rev { order: 5; margin-top: 1.2rem; width: 100%; height: auto; gap: 1.4rem; border-radius: 2.4rem; }
+  .rev-body { align-items: flex-start; text-align: left; }
+  .rev-num { justify-content: flex-start; font-size: 4.4rem; }
+  .rev-sub { max-width: none; }
   .rev-pager { width: 100%; }
   .rev-pager button { width: 5.2rem; height: 5.2rem; }
 
@@ -295,6 +299,65 @@ html.lenis, html.lenis body { height: auto; }
   .contact-band { height: auto; padding: 5rem 2rem; gap: 2rem; }
   .contact-title { font-size: clamp(3.2rem, 8vw, 4.6rem); line-height: 1.1; }
   .contact-rest { height: 20rem; }
+}
+/* ---------- Phones (under 768px) ---------- */
+@media (max-width: 767px) {
+  /* solid header; content starts below it */
+  .hdr { height: 64px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 4px 14px rgba(0,0,0,.04); }
+  .hdr::before { display: none; }
+  .logo { left: 16px; top: 10px; height: 44px; }
+  .skip-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .hdr-cta { right: 16px; top: 10px; height: 44px; padding: 0 18px; font-size: 15px; }
+  .hero { padding: 76px 16px 12px; }
+  .hero-panel { padding: 16px 20px 20px; min-height: calc(100svh - 88px); }
+  .hero-nav { margin: 0 -20px; padding: 0 20px; }
+  .nav-pill { height: 44px; }
+
+  /* headline first, then the buttons, then the card */
+  .hero-copy { display: flex; flex-direction: column; padding-top: 32px; }
+  .hero-copy::before { /* soft white fade so the number wave doesn't run through the letters */
+    content: ""; position: absolute; z-index: -1; inset: 0 -20px -12px; pointer-events: none;
+    background: radial-gradient(120% 75% at 35% 55%, rgba(250,250,250,.96) 45%, rgba(250,250,250,.8) 65%, rgba(250,250,250,0) 100%);
+  }
+  .hero-title { order: -1; margin-top: 0; font-size: 40px; line-height: 1.1; }
+  .hero-btns { margin-top: 20px; gap: 12px; }
+  .hero-btns .btn { height: 48px; padding: 0 22px; font-size: 16px; }
+  .rev { margin-top: 20px; padding: 18px 20px 20px; }
+  .rev-label { font-size: 16px; line-height: 1.2; }
+  .rev-num { font-size: 40px; }
+  .rev-sub { font-size: 13px; line-height: 1.35; }
+  .rev-pager button { width: 48px; height: 48px; font-size: 14px; }
+
+  /* consistent side gutters */
+  .adv-stage { padding-left: 16px; padding-right: 16px; }
+  .card { top: 76px; padding: 28px 20px 20px; }
+  .cases-stage { padding: 0 16px; }
+  .cases-bar { padding: 0; }
+  .contact-band { padding-left: 20px; padding-right: 20px; }
+
+  /* Automate the Busywork: smaller stat card, chip fits inside the video */
+  .w-sales { left: 12px; top: 12px; width: 45%; height: auto; padding: 12px 12px 10px; border-radius: 16px; }
+  .w-sales b { font-size: 24px; margin-left: 4px; }
+  .w-sales-bars { height: 34px; gap: 10px; margin-top: 8px; }
+  .w-sales small { margin-top: 8px; margin-inline: 0; font-size: 11px; line-height: 13px; white-space: normal; }
+  .w-sales small br { display: none; }
+  .w-boost { left: 12px; bottom: 12px; max-width: calc(100% - 24px); height: 40px; gap: 8px; padding-right: 12px; font-size: 13px; white-space: nowrap; overflow: hidden; }
+  .w-boost .dot-ico { width: 28px; height: 28px; }
+
+  /* Networks & Security: smaller black card and round buttons */
+  .w-dark { left: 12px; top: 12px; width: 55%; height: auto; padding: 14px 14px 16px; border-radius: 18px; grid-template-columns: 1fr; grid-template-rows: auto; row-gap: 6px; }
+  .moons { gap: 6px; margin-bottom: 4px; }
+  .moons--ico i { width: 26px; height: 26px; }
+  .moons--ico svg { width: 26px; height: 26px; }
+  .w-dark b { font-size: 36px; line-height: 1; }
+  .w-dark small { font-size: 13px; line-height: 1.3; padding-bottom: 0; }
+  .w-dark small br { display: none; }
+  .media-tools { right: 12px; bottom: 12px; gap: 6px; }
+  .media-tools i, .media-tools a { width: 44px; height: 44px; font-size: 20px; }
+
+  /* tap targets */
+  .car-btn, .bar-tools .tool { width: 44px; height: 44px; }
+  .btn--works, .adv-btns .btn { height: 44px; }
 }
 @media (max-width: 520px) {
   .scroll-hint { display: none; }
