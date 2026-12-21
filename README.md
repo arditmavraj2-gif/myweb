@@ -6,14 +6,15 @@ A static one-page site. Serve the folder with any static server (for example `py
 1. **Loader**: the Allvra mark draws itself (left side, base, right side, then the inner mountain), the name fades in letter by letter, and the page shows through.
 2. **Hero**: notched panel with a live Three.js field of digits where falling streams of numbers send out ripples (`assets/js/digits.js`), a side rail, pill navigation, the headline, the "Explore Your Data" widget and the "Increased Revenue" card (01/02/03 switch the stat).
 3. **Advantage**: the heading stays at the top while three cards slide up and stack (pinned on desktop, sticky on phones).
-4. **Our Cases**: the section pins; scrolling folds the gallery out into a strip of every case and back. "All Works" jumps to that strip.
+4. **Our Work**: a strip of 8 install photos (`assets/img/work-*.webp`) that rises into place as you scroll. "All Works" brings it into view.
 5. **Contact**: "Let's Get In Touch" band.
 
 ## Files
 - `assets/css/site.css`: all styles. Sizes are in `rem`, and 1rem = 10px on a 1440px-wide screen (it scales with the window on desktop).
 - `assets/js/site.js`: loader, intro, scroll animations (GSAP + ScrollTrigger + Flip) and smooth scrolling (Lenis).
 - `assets/js/digits.js`: hero 3D background (digit field with ripples).
-- `assets/img/`: 3D renders made for this site, plus free Pexels portraits (`face-*.webp`).
+- `assets/img/`: install photos (`work-*.webp`), video posters and the remaining 3D renders.
+- `assets/video/`: the looping card videos.
 - `assets/vendor/`: GSAP 3.12.7, Lenis 1.1.20, Three.js r160.
 
 ## Placeholders to replace

@@ -187,7 +187,7 @@
       .fromTo(c.img, { scale: 1.1 }, { scale: 1, duration: 1.8, ease: 'power3.out' }, 0)
       .to(c.w, { opacity: 1, rotate: 0, scale: 1, x: 0, duration: 1.4, ease: 'back.out(1.3)' }, 0.15)
       .to(c.extra, { opacity: 1, y: 0, rotate: 0, duration: 1.2, stagger: 0.1 }, 0.4)
-      .to(c.w.hasAttribute('data-inf') ? {} : o, { // the unlimited badge runs its own counter (initInfRing)
+      .to(o, { // the unlimited badge skips this and runs its own counter (initInfRing)
         p: 1, duration: 2.4, ease: 'power2.out',
         onUpdate: function () {
           if (c.w.hasAttribute('data-inf')) return;
@@ -289,7 +289,6 @@
 
     // Cases
     if (!reduce) {
-      gsap.from('.cases-info > span', { opacity: 0, y: 16, duration: 1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.cases-info', start: 'top 90%', once: true } });
       var gal = $('[data-gallery]');
       gsap.set(gal, { '--capin': 0 });
       gsap.set('.cases-bar > *', { opacity: 0, filter: 'blur(8px)' });
