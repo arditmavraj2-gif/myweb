@@ -6,7 +6,7 @@ A static one-page site. Serve the folder with any static server (for example `py
 1. **Loader**: the Allvra mark draws itself (left side, base, right side, then the inner mountain), the name fades in letter by letter, and the page shows through.
 2. **Hero**: notched panel with a live Three.js field of digits where falling streams of numbers send out ripples (`assets/js/digits.js`), a side rail, pill navigation, the headline, the "Explore Your Data" widget and the "Increased Revenue" card (01/02/03 switch the stat).
 3. **Advantage**: the heading stays at the top while three cards slide up and stack (pinned on desktop, sticky on phones).
-4. **Our Work**: a strip of 8 install photos (`assets/img/work-*.webp`) that rises into place as you scroll. "All Works" brings it into view.
+4. **Our Work**: a 3D curved carousel of the 8 install photos (`assets/img/work-*.webp`). It auto-advances every 3s, pauses on hover, and can be dragged, swiped or stepped with the arrows. With reduced motion it is a flat scrollable row.
 5. **Contact**: "Let's Get In Touch" band.
 
 ## Files

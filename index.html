@@ -42,6 +42,8 @@
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.4 9.6a12.2 12.2 0 0 1 17.2 0M6.4 12.7a7.9 7.9 0 0 1 11.2 0M9.3 15.8a3.8 3.8 0 0 1 5.4 0"/><path d="M12 19.2v.1"/></symbol>
     <symbol id="i-cctv" viewBox="0 0 24 24"><path d="M4 7.9 16.9 4.7l1.5 5.8-12.9 3.2z"/><path d="M18.4 10.5l2.3-.6M11 12.1l.9 3.4H6.3M4 13.4v5.6"/></symbol>
     <symbol id="i-door" viewBox="0 0 24 24"><path d="M5.5 20.5V4.6a1 1 0 0 1 1-1h7.2a1 1 0 0 1 1 1v15.9M3.5 20.5h17"/><path d="M11.7 12.2v.1"/><rect x="17" y="9.2" width="3" height="4.6" rx=".8"/><path d="M18.5 11.9v.1"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/><path d="M12 8.5a3.5 3.5 0 1 0 3.5 3.5H12z"/></symbol>
     <symbol id="logo" viewBox="0 0 317 305"><path d="M158.5 0 317 305h-30L158.5 57 30 305H0z"/><path d="M158.5 145 122.3 214l-5.8-9-51 100h29L120 254l5.5 10 33-63 33 63 5.5-10 25.5 51h29l-51-100-5.8 9z"/></symbol>
   </defs>
@@ -216,16 +218,25 @@
   <section class="cases" id="service" aria-labelledby="cases-title">
     <div class="cases-stage">
       <h2 class="cases-title" id="cases-title"><span>OUR WORK</span></h2>
-      <ul class="gallery is-all" data-gallery>
-        <li class="g-item" style="--w:35.5;--h:15;--sw:16;--sh:6.8"><span class="g-img"><img src="assets/img/work-1.webp" alt="Network rack with purple accent lighting and neatly patched cables" width="668" height="900" loading="lazy" decoding="async"></span></li>
-        <li class="g-item" style="--w:35.4;--h:27;--sw:15.8;--sh:12"><span class="g-img"><img src="assets/img/work-2.webp" alt="Rack-mounted network switches with tidy patch cables" width="402" height="414" loading="lazy" decoding="async"></span></li>
-        <li class="g-item" style="--w:22.5;--h:15;--sw:10;--sh:6.8"><span class="g-img"><img src="assets/img/work-3.webp" alt="Wall-mounted fiber, battery backup and network equipment with neat cable runs" width="675" height="900" loading="lazy" decoding="async"></span></li>
-        <li class="g-item" style="--w:35.4;--h:44;--sw:16.2;--sh:20"><span class="g-img"><img src="assets/img/work-4.webp" alt="Large network rack with labeled patch panels and switches" width="675" height="900" loading="lazy" decoding="async"></span></li>
-        <li class="g-item g-more" style="--w:26;--h:22;--sw:14;--sh:12.2"><span class="g-img"><img src="assets/img/work-5.webp" alt="Door access card reader installed on a glass entrance" width="675" height="900" loading="lazy" decoding="async"></span></li>
-        <li class="g-item g-more" style="--w:30;--h:13;--sw:16;--sh:6.8"><span class="g-img"><img src="assets/img/work-6.webp" alt="Compact under-desk network rack with patch panel and switch" width="500" height="900" loading="lazy" decoding="async"></span></li>
-        <li class="g-item g-more" style="--w:22;--h:14.5;--sw:10.2;--sh:6.8"><span class="g-img"><img src="assets/img/work-7.webp" alt="Floor-standing network rack with switches, servers and battery backups" width="675" height="900" loading="lazy" decoding="async"></span></li>
-        <li class="g-item g-more" style="--w:30;--h:37;--sw:16;--sh:20"><span class="g-img"><img src="assets/img/work-8.webp" alt="Data center racks with bundled blue and yellow cabling" width="900" height="716" loading="lazy" decoding="async"></span></li>
-      </ul>
+      <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Photos of our work">
+        <div class="car-view">
+          <ul class="car-track">
+            <li class="car-card"><img src="assets/img/work-1.webp" alt="Network rack with purple accent lighting and neatly patched cables" width="668" height="900" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="car-card"><img src="assets/img/work-2.webp" alt="Rack-mounted network switches with tidy patch cables" width="402" height="414" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="car-card"><img src="assets/img/work-3.webp" alt="Wall-mounted fiber, battery backup and network equipment with neat cable runs" width="675" height="900" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="car-card"><img src="assets/img/work-4.webp" alt="Large network rack with labeled patch panels and switches" width="675" height="900" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="car-card"><img src="assets/img/work-5.webp" alt="Door access card reader installed on a glass entrance" width="675" height="900" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="car-card"><img src="assets/img/work-6.webp" alt="Compact under-desk network rack with patch panel and switch" width="500" height="900" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="car-card"><img src="assets/img/work-7.webp" alt="Floor-standing network rack with switches, servers and battery backups" width="675" height="900" loading="lazy" decoding="async" draggable="false"></li>
+            <li class="car-card"><img src="assets/img/work-8.webp" alt="Data center racks with bundled blue and yellow cabling" width="900" height="716" loading="lazy" decoding="async" draggable="false"></li>
+          </ul>
+        </div>
+        <div class="car-nav">
+          <button type="button" class="car-btn" data-car-prev aria-label="Previous photo"><svg aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+          <span class="car-progress" aria-hidden="true"><i></i><i></i></span>
+          <button type="button" class="car-btn" data-car-next aria-label="Next photo"><svg aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </div>
       <div class="cases-bar">
         <span class="scroll-hint">Scroll to explore</span>
         <button type="button" class="btn btn--dark btn--works" data-works>All Works</button>

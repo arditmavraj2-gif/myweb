@@ -1,4 +1,4 @@
-/* Allvra: loader, hero intro, stacked cards, cases gallery, smooth scroll. */
+/* Allvra: loader, hero intro, stacked cards, work carousel, smooth scroll. */
 (function () {
   'use strict';
   var doc = document.documentElement;
@@ -289,11 +289,8 @@
 
     // Cases
     if (!reduce) {
-      var gal = $('[data-gallery]');
-      gsap.set(gal, { '--capin': 0 });
       gsap.set('.cases-bar > *', { opacity: 0, filter: 'blur(8px)' });
       ST.create({ trigger: '.cases-stage', start: 'top 40%', once: true, onEnter: function () {
-        gsap.to(gal, { '--capin': 1, duration: 1.2, ease: 'power2.out', delay: 0.1 });
         gsap.to('.cases-bar > *', { opacity: 1, filter: 'blur(0px)', duration: 1.1, stagger: 0.08, ease: 'power2.out', delay: 0.3 });
       } });
       mm.add('(min-width: 1024px)', function () { return casesDesktop(); });
@@ -301,22 +298,127 @@
     }
 
     initInfRing();
+    initCarousel();
     initWorks();
     ST.refresh();
   }
 
-  /* ---------- Cases, desktop: the big title drifts up into place and the full gallery rises with the section ---------- */
+  /* ---------- Our Work, desktop: the big title drifts up into place ---------- */
   function casesDesktop() {
-    var stage = $('.cases-stage'), gal = $('[data-gallery]');
+    var stage = $('.cases-stage');
     var t1 = gsap.fromTo('.cases-title span', { y: function () { return window.innerHeight * 0.38; } }, {
       y: 0, ease: 'none', scrollTrigger: { trigger: stage, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true }
     });
-    var t2 = gsap.fromTo(gal, { y: 220 }, { y: 0, ease: 'none', scrollTrigger: { trigger: stage, start: 'top 95%', end: 'top 15%', scrub: true } });
     return function () {
-      t1.scrollTrigger && t1.scrollTrigger.kill(); t2.scrollTrigger && t2.scrollTrigger.kill();
-      gsap.set(gal, { clearProps: 'transform' });
+      t1.scrollTrigger && t1.scrollTrigger.kill();
       gsap.set('.cases-title span', { clearProps: 'transform' });
     };
+  }
+
+  /* ---------- Our Work: 3D curved carousel ----------
+     Cards sit on the inside of a cylinder: x = R·sin(a), z = R·(1 − cos a), each turned to face the middle.
+     `st.p` is the (unbounded) position in cards; every card's offset from it is wrapped, so the loop never jumps. */
+  function initCarousel() {
+    var root = $('[data-carousel]');
+    if (!root) return;
+    var view = $('.car-view', root), cards = $$('.car-card', root), prog = $('.car-progress', root);
+    var prevBtn = $('[data-car-prev]', root), nextBtn = $('[data-car-next]', root), N = cards.length;
+    function wrap(v, n) { return ((v % n) + n) % n; }
+
+    if (reduce) { // flat row: native sideways scroll, arrows step one card
+      root.classList.add('is-flat');
+      var stepBy = function (d) { view.scrollBy({ left: d * (cards[0].offsetWidth + 16) }); };
+      var upd = function () { var m = view.scrollWidth - view.clientWidth; prog.style.setProperty('--pp', m > 0 ? (view.scrollLeft / m * (N - 1)).toFixed(3) : 0); };
+      prevBtn.addEventListener('click', function () { stepBy(-1); });
+      nextBtn.addEventListener('click', function () { stepBy(1); });
+      view.addEventListener('scroll', upd, { passive: true });
+      upd();
+      return;
+    }
+
+    var st = { p: 0 }, W = 240, G = 16, R = 800, STEP = 17, VIS = 5, tween = null;
+    function layout() {
+      var vw = view.clientWidth;
+      VIS = vw >= 1024 ? 5 : vw >= 640 ? 3 : 1.35;    // cards in view: desktop, tablet, phone
+      STEP = vw >= 1024 ? 17 : vw >= 640 ? 21 : 26;   // degrees between neighbouring cards
+      G = Math.max(12, vw * 0.012);
+      W = Math.min(360, vw / (VIS + 0.5) - G);
+      root.style.setProperty('--cw', W.toFixed(1) + 'px');
+      root.style.setProperty('--ch', (W * 0.82).toFixed(1) + 'px');
+      R = (W + G) / (2 * Math.sin(STEP * Math.PI / 360));
+      render();
+    }
+    function render() {
+      var a = STEP * Math.PI / 180, lim = VIS / 2 + 1.2;
+      for (var i = 0; i < N; i++) {
+        var o = wrap(i - st.p + N / 2, N) - N / 2, ao = Math.abs(o);
+        var op = ao >= lim ? 0 : ao > lim - 0.8 ? (lim - ao) / 0.8 : 1;
+        cards[i].style.transform = 'translate3d(' + (R * Math.sin(o * a)).toFixed(1) + 'px,0,' + (R * (1 - Math.cos(o * a))).toFixed(1) + 'px) rotateY(' + (-o * STEP).toFixed(2) + 'deg)';
+        cards[i].style.opacity = op.toFixed(3);
+        cards[i].style.visibility = op ? '' : 'hidden';
+      }
+      prog.style.setProperty('--pp', wrap(st.p, N).toFixed(3));
+    }
+    function go(target, dur, ease) {
+      if (tween) tween.kill();
+      tween = gsap.to(st, { p: target, duration: dur || 0.9, ease: ease || 'power3.inOut', onUpdate: render });
+    }
+
+    // auto-advance every 3s, paused on hover, while dragging, off screen or in a hidden tab
+    var hover = false, inView = false, timer = 0, drag = null;
+    function tick() { if (!hover && !drag && inView && !document.hidden) go(Math.round(st.p) + 1); }
+    function restart() { clearInterval(timer); timer = setInterval(tick, 3000); }
+    view.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    view.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+    new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0.3 }).observe(view);
+
+    prevBtn.addEventListener('click', function () { go(Math.round(st.p) - 1); restart(); });
+    nextBtn.addEventListener('click', function () { go(Math.round(st.p) + 1); restart(); });
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(Math.round(st.p) + (e.key === 'ArrowLeft' ? -1 : 1)); restart(); }
+    });
+
+    // drag with the mouse, swipe on touch (vertical swipes still scroll the page)
+    view.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      drag = { x: e.clientX, y: e.clientY, p: st.p, lx: e.clientX, lt: performance.now(), v: 0, moved: false, id: e.pointerId };
+    });
+    view.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 6) return;
+        if (e.pointerType !== 'mouse' && Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; }
+        drag.moved = true;
+        if (tween) tween.kill();
+        drag.p = st.p; drag.x = e.clientX; dx = 0;
+        view.setPointerCapture(e.pointerId);
+        view.classList.add('is-drag');
+      }
+      var now = performance.now();
+      drag.v = (e.clientX - drag.lx) / Math.max(1, now - drag.lt);
+      drag.lx = e.clientX; drag.lt = now;
+      st.p = drag.p - dx / (W + G);
+      render();
+    });
+    function endDrag() {
+      if (!drag) return;
+      if (drag.moved) {
+        var fling = Math.max(-2, Math.min(2, -drag.v * 160 / (W + G)));
+        go(Math.round(st.p + fling), 0.7, 'power3.out');
+        restart();
+      }
+      drag = null;
+      view.classList.remove('is-drag');
+    }
+    view.addEventListener('pointerup', endDrag);
+    view.addEventListener('pointercancel', endDrag);
+    view.addEventListener('lostpointercapture', endDrag);
+
+    var raf = 0;
+    window.addEventListener('resize', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); });
+    layout();
+    restart();
   }
 
   /* ---------- All Works button: every case is already shown, so it brings the gallery into view ---------- */

@@ -199,18 +199,23 @@ html.lenis, html.lenis body { height: auto; }
 .cases-title span { display: inline-block; font-size: 25.6rem; line-height: .8; letter-spacing: -.02em; padding-top: 1.2rem;
   background: linear-gradient(90deg, #d6e4e2 0%, #e3ecea 30%, #f0f2f1 60%, #efefef 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; }
-.gallery { position: absolute; left: 4.2rem; right: 5.4rem; bottom: 12.7rem; display: flex; align-items: flex-end; gap: 1.8rem; }
-.g-item { flex: none; width: calc(var(--w) * 1rem); display: flex; flex-direction: column; }
-.g-cap { font-size: 1.6rem; color: #78767b; margin-bottom: 1.3rem; white-space: nowrap; opacity: calc(var(--capin, 1) * var(--capm, 1)); }
-.g-img { display: block; height: calc(var(--h) * 1rem); border-radius: 1.4rem; overflow: hidden; background: #ececec; }
-.g-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-.g-item:hover .g-img img { transform: scale(1.05); }
-.g-more { display: none; }
-.gallery.is-all { top: 0; bottom: 0; left: 4.4rem; right: 5.2rem; align-items: center; justify-content: space-between; gap: 1.2rem; padding-top: 11.6rem; }
-.gallery.is-all .g-item { width: calc(var(--sw) * 1rem); }
-.gallery.is-all .g-more { display: flex; }
-.gallery.is-all .g-img { height: calc(var(--sh) * 1rem); border-radius: 1rem; }
-.gallery.is-all .g-cap { display: none; }
+/* Our Work: 3D curved carousel, cards on the inside of a cylinder (positions set in site.js) */
+.carousel { position: absolute; left: 0; right: 0; top: 0; bottom: 8.4rem; padding-top: 13.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.6rem; }
+.car-view { position: relative; width: 100%; height: calc(var(--ch, 20rem) * 1.4); perspective: 1400px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.car-view.is-drag { cursor: grabbing; }
+.car-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
+.car-card { position: absolute; left: 50%; top: 50%; width: var(--cw, 24rem); height: var(--ch, 20rem); margin: calc(var(--ch, 20rem) / -2) 0 0 calc(var(--cw, 24rem) / -2); border-radius: 1rem; overflow: hidden; background: #ececec; border: 1px solid rgba(0,0,0,.08); box-shadow: 0 1.2rem 2.6rem -1.2rem rgba(0,0,0,.28), 0 .2rem .8rem rgba(0,0,0,.06); backface-visibility: hidden; will-change: transform, opacity; }
+.car-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; }
+.car-nav { display: flex; align-items: center; gap: 1.4rem; }
+.car-btn { width: 4.4rem; height: 4.4rem; border: 0; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; color: var(--ink); background: none; cursor: pointer; transition: background .3s; }
+.car-btn:hover { background: var(--soft); }
+.car-progress { position: relative; width: 12rem; height: 2px; border-radius: 1px; background: rgba(0,0,0,.12); overflow: hidden; }
+.car-progress i { position: absolute; left: 0; top: 0; width: 12.5%; height: 100%; background: var(--lime); transform: translateX(calc(var(--pp, 0) * 100%)); }
+.car-progress i + i { transform: translateX(calc((var(--pp, 0) - 8) * 100%)); }
+/* reduced motion: a plain row that scrolls sideways */
+.carousel.is-flat .car-view { height: auto; perspective: none; cursor: auto; touch-action: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1rem 4.4rem 2.6rem; }
+.carousel.is-flat .car-track { position: static; display: flex; gap: 1.6rem; width: max-content; transform-style: flat; }
+.carousel.is-flat .car-card { position: relative; left: auto; top: auto; margin: 0; flex: none; scroll-snap-align: center; }
 .cases-bar { position: absolute; left: 4.3rem; right: 5.5rem; bottom: 3.1rem; display: flex; align-items: center; justify-content: space-between; }
 .scroll-hint { font-size: 1.6rem; width: 20rem; }
 .btn--works { height: 4.6rem; padding: 0 2rem; }
@@ -280,13 +285,9 @@ html.lenis, html.lenis body { height: auto; }
   .cases-stage { height: auto; min-height: 0; padding: 0 1.2rem; }
   .cases-title { position: relative; }
   .cases-title span { font-size: 18.5vw; }
-  .gallery, .gallery.is-all { position: relative; inset: auto; margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.2rem; padding: 0; align-items: start; }
-  .g-item, .gallery.is-all .g-item { width: auto; }
-  .g-img, .gallery.is-all .g-img { height: auto; aspect-ratio: 4 / 3; border-radius: 1.4rem; }
-  .gallery.is-all .g-cap { display: block; }
-  .g-cap { font-size: 1.4rem; white-space: normal; margin-bottom: .8rem; }
-  .g-item:last-child:nth-child(odd) { grid-column: 1 / -1; } /* odd count: the last photo spans the row so the grid stays even */
-  .g-item:last-child:nth-child(odd) .g-img { aspect-ratio: 8 / 3; }
+  .carousel { position: relative; inset: auto; padding: 0; margin-top: 3rem; gap: 2.2rem; }
+  .car-view { perspective: 1000px; }
+  .carousel.is-flat .car-view { padding: 1rem .8rem 2.2rem; }
   .cases-bar { position: relative; inset: auto; margin-top: 3.2rem; padding: 0 .8rem 0; }
   .scroll-hint, .bar-tools { width: auto; }
   .scroll-hint { font-size: 1.4rem; }
