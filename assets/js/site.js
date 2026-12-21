@@ -66,9 +66,9 @@
 
   /* ---------- Service card: 01 / 02 / 03 tabs, auto-rotating every 4s ---------- */
   var REV = [
-    { label: 'IT Support', big: 'Unlimited', sub: 'helpdesk tickets, one flat price' },
-    { label: 'Cybersecurity', big: '24/7', sub: 'monitoring and protection' },
-    { label: 'AI Automations', big: 'Hours', sub: 'saved every week' }
+    { label: 'IT Support', big: 'Unlimited', sub: 'Helpdesk tickets, one flat price' },
+    { label: 'Cybersecurity', big: '24/7', sub: 'Monitoring and protection' },
+    { label: 'AI Automations', big: 'Hours', sub: 'Saved every week' }
   ];
   var revCard = $('[data-rev]'), revNum = $('[data-rev-num]'), revLabel = $('.rev-label'), revSub = $('.rev-sub');
   var revBody = $('.rev-body'), revTabs = $$('.rev-pager button'), revIdx = 0, revTimer = 0, revHold = false;
