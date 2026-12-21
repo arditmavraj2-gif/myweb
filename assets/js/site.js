@@ -161,7 +161,7 @@
   var cards = $$('.card');
   function cardParts(card) {
     return {
-      tag: $('.tag', card), h3: $('h3', card), p: $('p', card), img: $('.card-media > img', card),
+      tag: $('.tag', card), h3: $('h3', card), p: $('p', card), img: $('.card-media > img, .card-media > video', card),
       w: $('[data-count]', card), num: $('[data-num]', card), extra: $$('.w-boost, .w-team, .media-tools', card),
       moons: $$('.moons i', card)
     };
@@ -189,7 +189,7 @@
       .to(o, {
         p: 1, duration: 2.4, ease: 'power2.out',
         onUpdate: function () {
-          c.num.textContent = Math.round(o.p * target);
+          if (c.num) c.num.textContent = Math.round(o.p * target);
           c.w.style.setProperty('--p', o.p.toFixed(3));
           c.moons.forEach(function (m, k) { m.style.setProperty('--m', Math.max(0, Math.min(1, o.p * 4 - k)).toFixed(3)); });
         }
@@ -215,7 +215,7 @@
       } });
       cards.forEach(prepCard);
     } else {
-      cards.forEach(function (c) { var p = cardParts(c); p.num.textContent = p.w.dataset.count; p.w.style.setProperty('--p', 1); p.moons.forEach(function (m) { m.style.setProperty('--m', 1); }); });
+      cards.forEach(function (c) { var p = cardParts(c); if (p.num) p.num.textContent = p.w.dataset.count; p.w.style.setProperty('--p', 1); p.moons.forEach(function (m) { m.style.setProperty('--m', 1); }); });
     }
 
     var mm = gsap.matchMedia();
